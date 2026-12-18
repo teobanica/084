@@ -1,0 +1,16 @@
+1 positions, 2 words, 2 representatives, 2 diagram pairs
+2 positions, 5 words, 4 representatives, 16 diagram pairs
+3 positions, 12 words, 6 representatives, 150 diagram pairs
+4 positions, 29 words, 10 representatives, 1960 diagram pairs
+5 positions, 70 words, 16 representatives, 28224 diagram pairs
+6 positions, 169 words, 30 representatives, 522720 diagram pairs
+287 words, 68 representatives
+553072 all diagram pairs
+385660 with isolated vertices
+362023 with unmatched marks on a component
+282332 with multiple marks on a face
+72255 with a pair of odd components
+37392 with unmatched marks on such a pair
+Tight odd product at degree 9 for XrXYXYr [(0, 3), (1, 1)]
+Tight odd product at degree 11 for XrXYrXXYr [(0, 3), (0, 3)]
+All degree inequalities verified.

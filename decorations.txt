@@ -1,0 +1,10 @@
+All 365 mixed words through six tensor positions agree.
+298 with X, 67 without X, 58 with adjoints, 85 nonreal values.
+Word, matrix-unit sum, predicted value
+(0, 0, 0, 2) | -I/8 | -I/8
+(0, 1, 0, 0, 1) | 1/8 - I/8 | 1/8 - I/8
+(0, 0, -3, 1) | 1/8 | 1/8
+(0, 2, 0, -3, 0) | -I/32 | -I/32
+(0, 1, 0, 2, 0, -3, 0, 1) | 5/2304 - 5*I/2304 | 5/2304 - 5*I/2304
+(0, 1, 0, 3, 0, -3, 0, 1, 0) | -1/2304 | -1/2304
+M_4 example, unnormalized (Tr(PQ), Tr(PQPQ)) [(1, 1), (1, 1/2)]

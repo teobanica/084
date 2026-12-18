@@ -1,0 +1,16 @@
+1 tensor positions: 2 words, 0 mixed
+2 tensor positions: 5 words, 2 mixed
+3 tensor positions: 14 words, 8 mixed
+4 tensor positions: 39 words, 27 mixed
+5 tensor positions: 108 words, 83 mixed
+6 tensor positions: 299 words, 245 mixed
+Both models verified modulo n^(-2) on 467 words, including 365 mixed.
+Coefficients of 1/n in free cumulants: points, matrices
+(0, 0, 0, 0) (-12, -12)
+(0, 1) (1, 1)
+(0, 2) (1, 0)
+(0, 1, 0, 1) (1, 0)
+(0, 0, 1, 1) (1, 1)
+(0, 3, -2) (1, 0)
+Full rational cumulants agree through first order on 168 words.
+Cov(R,Y) for points and matrices, q = 1/n: (q/(q + 1), 2*q**3/(2*q**3 + 2*q**2 - q - 1))

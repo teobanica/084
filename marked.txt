@@ -1,0 +1,7 @@
+X^a R^b, a,b positive and a+b <= 6: equal term by term.
+XRXR, points minus matrices: n**4*(n - 2)**2/((n + 1)*(n**2 - 2)*(n**2 - n - 1)*(n**2 + n - 1))
+Half rank, N = 4 all mixed X,R words through length 4 agree.
+Half rank, N = 8 all mixed X,R words through length 4 agree.
+N = 8 m = 2 (D_02, D_11, h(Y X r), h(X R X R)): [(2, 2, 457/574, 514/287), (1, 1/2, 835/1722, 1478/861)]
+N = 17 m = 4 (D_02, D_11, h(Y X r), h(X R X R)): [(4, 4, 173509/243780, 302167/81260), (4, 1, 112277/195024, 302167/81260)]
+Slope in D_11 at fixed D_02: 867/19120

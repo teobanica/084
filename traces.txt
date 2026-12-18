@@ -1,0 +1,6 @@
+Both covariances verified by matrix-unit sums on four finite algebras.
+Exact trace moments verified: E(YX), E(Y^2), and E(YX^2) for s=N.
+Unique top genus term for g = 1 among 25 pairs.
+Unique top genus term for g = 2 among 1764 pairs.
+Unique top genus term for g = 3 among 184041 pairs.
+Connected cumulants verified for 471 words up to eight tensor positions.

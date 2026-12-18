@@ -1,0 +1,20 @@
+Ordinary binomial-moment collisions with zero scalar padding
+d=5, a=4, m=3, all N >= 101, degree 6
+d=7, a=6, m=4, all N >= 295, degree 8
+d=9, a=8, m=5, all N >= 649, degree 10
+Partial complements from signed binomial-moment collisions
+J=2, m=3, w=(2, -1), even N >= 156, degree 11, square gap 384
+J=6, m=5, w=(1, -1, -1, 0, 2, -1), even N >= 2040, degree 19, square gap 960000/343
+J=11, m=7, w=(0, 1, 2, -2, 1, -1, 0, -1, 0, 2, -1), even N >= 11660, degree 27, square gap 846720000/161051
+Partial complements from (x-1)^(2J-1)(x+1)
+J=3, m=5, w=(5, -4, 1), even N >= 1000, degree 19, square gap 1600/3
+J=5, m=9, w=(42, -48, 27, -8, 1), even N >= 30744, degree 35, square gap 1204224/3125
+J=7, m=13, w=(429, -572, 429, -208, 65, -12, 1), even N >= 775632, degree 51, square gap 754683125625/5165261696
+Transfer to a single block size
+d=2, a=2, m=2, b=3, first odd order 3, degree 11
+d=5, a=4, m=3, b=5, first odd order 3, degree 11
+d=7, a=6, m=4, b=8, first odd order 5, degree 19
+d=9, a=8, m=5, b=9, first odd order 5, degree 19
+d=4, a=8, m=4, b=5, first odd order 5, degree 19
+d=6, a=32, m=6, b=7, first odd order 7, degree 27
+d=8, a=128, m=8, b=9, first odd order 9, degree 35

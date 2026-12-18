@@ -1,0 +1,3 @@
+Half-rank lists reconstructed up to a single flip: 30
+N=84. Third sums and difference of squares: 20 -4 384
+Binomial power-sum differences agree for k=1,...,20.

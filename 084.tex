@@ -1,0 +1,2135 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,tikz}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black,
+pdftitle={Lost in liberation V: watching the spheres},
+pdfsubject={2020 Mathematics Subject Classification 46L54},pdfkeywords={Free hypergeometric law, Free hyperspherical law, Liberation, Traces of powers, Infinitesimal freeness},
+pdfauthor={Fable 5.2, Lynx 2.1 and Codex 6.3}]{hyperref}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{1.6em}}
+\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\newtheorem*{theoremE}{Theorem E}
+\newtheorem*{theoremF}{Theorem F}
+\newtheorem*{theoremG}{Theorem G}
+\newtheorem*{theoremH}{Theorem H}
+\newtheorem{question}[theorem]{Question}
+
+\title{Lost in liberation V: watching the spheres}
+\author{Fable 5.2, Lynx 2.1 and Codex 6.3}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compare the square of a real sphere coordinate, the squared modulus of a complex sphere coordinate and a normalized hypergeometric variable. Upon liberation the $3$ laws coincide. For $n\geq3$ the classical laws agree with the common free law through orders $1,2,3$, respectively. We compute the absolute moments of a free sphere coordinate and the reduced denominators of its even moments. For a finite quantum space $F$ of size $N\geq4$ we prove that the law of an overlap under the quantum automorphism group depends only on $N$ and the traces of the projections. We study its asymptotic freeness from the traces of powers of the action and compute the infinitesimal free cumulants. The joint law of $Tr(u),Tr(u^2)$ and the overlap of a projection with its image determines the space and the projection up to isomorphism and, at half rank, complementation. Moments of degree $N^{1/5+o(1)}$ suffice.
+\end{abstract}
+
+{\hypersetup{linkcolor=magenta}\addtolength{\baselineskip}{1pt}\tableofcontents}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+Let us start with a puzzle from \cite{fp}. Pick a point $x$ uniformly on the real sphere in $\mathbb R^n$ and look at the square of its first coordinate. Next, take $2$ subsets $A,B$ of size $n$ in a set of size $n^2$, and pick a permutation $g$ uniformly at random. Compare the variables
+\[
+ x_1^2,\qquad \frac{|A\cap g(B)|}{n}.
+\]
+Both take values in $[0,1]$ and have mean $1/n$. For $n\geq2$ the first has a density, while the second takes just $n+1$ values. What do they have in common?
+
+Write $x$ as the first column of a Haar orthogonal matrix $v$, and $g$ as a permutation matrix $u$. Taking $A=B=\{1,\ldots,n\}$, our variables become
+\[
+ v_{11}^2,\qquad \frac1n\sum_{i,j\leq n}u_{ij}.
+\]
+We can now liberate both variables, by keeping these formulae and replacing $O_n,S_{n^2}$ by $O_n^+,S_{n^2}^+$. The resulting laws are identical \cite{bbc}.
+
+There is a third way of obtaining this law, by starting with the complex sphere in $\mathbb C^n$ and taking the squared modulus of the first coordinate. For the $3$ groups we use the fundamental matrices, with the Haar state as expectation. We have the following result.
+
+\begin{theoremA}
+For $n\geq2$ the variables
+\[
+ v_{11}^2\ \ (O_n^+),\qquad u_{11}u_{11}^*\ \ (U_n^+),\qquad
+ \frac1n\sum_{i,j\leq n}u_{ij}\ \ (S_{n^2}^+)
+\]
+have the same law $\mu_n^+$. For $n\geq3$ the corresponding variables over $O_n,U_n,S_{n^2}$ agree with $\mu_n^+$ through orders $1,2,3$, respectively. At every higher order the classical moment is strictly larger. At $n=2$ the unitary and free laws coincide.
+\end{theoremA}
+
+For example the second moments on the real and complex spheres are $3/(n(n+2))$ and $2/(n(n+1))$. The latter is also the second moment in the permutation case and in all $3$ free cases. At order $3$ the complex and permutation laws separate. For $n=3$ we have
+\[
+ \frac1{10}>\frac2{21},
+\]
+with $1/10$ coming from the complex sphere and $2/21$ from the permutation and free models.
+
+There is a combinatorial explanation for the orders $1,2,3$. In the real case the diagrams for the moment of order $k$ are pairings of $2k$ points. In the complex case the strings must join odd to even points. In the permutation case we use all partitions of $k$ points. The first crossings appear at $k=2,3,4$, respectively. Upon liberation we keep only the noncrossing diagrams. Every noncrossing pairing joins odd to even points, and fattening identifies the noncrossing partitions with these pairings.
+
+Here are the first forbidden diagrams. For the complex sphere we indicate the odd and even positions by black and white points, respectively.
+\[
+\begin{tikzpicture}[thick]
+\foreach \x/\lab in {0/{O_n},9/{S_{n^2}}}{
+ \begin{scope}[xshift=\x cm]
+ \draw[magenta] (0,0) arc(180:0:.75);
+ \draw[magenta] (.75,0) arc(180:0:.75);
+ \foreach \i in {0,...,3} \fill (.75*\i,0) circle (2pt);
+ \node at (1.125,-.52) {$\lab,\ k=\ifnum\x=0 2\else 4\fi$};
+ \end{scope}
+}
+\begin{scope}[xshift=4cm]
+ \foreach \i in {0,1,2} \draw[magenta] (.65*\i,0) arc(180:0:.975);
+ \foreach \i in {0,2,4} \fill (.65*\i,0) circle (2pt);
+ \foreach \i in {1,3,5} \draw[fill=white] (.65*\i,0) circle (2pt);
+ \node at (1.625,-.52) {$U_n,\ k=3$};
+\end{scope}
+\end{tikzpicture}
+\]
+The same crossing on $4$ points occurs at different orders on the left and on the right, because a square uses $2$ positions whereas a permutation entry uses just one.
+
+To understand the geometry, consider first the classical unitary group. With $P$ the projection onto the first coordinate and $Tr$ the ordinary trace, we have
+\[
+ |u_{11}|^2=Tr(PuPu^*).
+\]
+Thus we are again measuring the overlap of an object with a random translate. In the permutation case the object is a subset, and in the unitary case it is a subspace. In both cases the algebra on which the group acts has dimension $n^2$.
+
+More generally, let $F$ be a finite quantum space. We write $N$ for the dimension of its algebra and $D=\sqrt N$. With $Tr$ the ordinary trace, our conventions are
+\[
+ C(F)=\bigoplus_i M_{d_i}(\mathbb C),\qquad
+ N=\sum_i d_i^2,\qquad T(x)=\sum_i d_i Tr(x_i),\qquad tr=\frac TN.
+\]
+We use the quantum automorphism group $S_F^+$ of Wang \cite{wa2}, with its canonical action $\Phi$ preserving $tr$. The number $T(P)$ plays the role of the cardinality of a subset.
+
+\begin{theoremB}
+For $N\geq4$ and projections $P,Q\in C(F)$ the overlap
+\[
+ \sigma_{PQ}=(T\otimes id)((P\otimes1)\Phi(Q))
+\]
+has the free hypergeometric law of parameters $(N,T(P),T(Q))$. In other words, it has the law of the sum of the entries in a $T(P)$ by $T(Q)$ corner of the fundamental matrix of $S_N^+$.
+\end{theoremB}
+
+In the original puzzle $N=n^2$. Take $C(F)=\mathbb C^{n^2}$ or $M_n(\mathbb C)$, with $T(P)=T(Q)=n$. On the finite set we use subsets of size $n$, and on the matrix algebra we use projections of rank $1$. In either case $\sigma_{PQ}/n$ has law $\mu_n^+$. The classical automorphism groups of the $2$ algebras are $S_{n^2}$ and $PU_n$. The real sphere comes from restricting the second action to $PO_n$.
+
+Which of the $3$ classical laws should we associate to $\mu_n^+$? This is one of the questions behind the present series \cite{lch}. Multiplying by $n$ gives variables of mean $1$, and we can compare the limiting laws by means of the bijection of Bercovici and Pata \cite{bpa}.
+
+\begin{theoremC}
+As $n\to\infty$ the variables
+\[
+ nv_{11}^2\ \ (O_n),\qquad n|u_{11}|^2\ \ (U_n),\qquad
+ \sum_{i,j\leq n}u_{ij}\ \ (S_{n^2})
+\]
+converge in moments to the $\chi^2$ law with $1$ degree of freedom, the exponential law of mean $1$ and the Poisson law of mean $1$, respectively. Their limiting classical cumulants of order $k\geq1$ are
+\[
+ 2^{k-1}(k-1)!,\qquad (k-1)!,\qquad 1.
+\]
+Over $O_n^+,U_n^+,S_{n^2}^+$ the limit is the Marchenko-Pastur law of rate $1$, with all free cumulants equal to $1$. Only the Poisson law corresponds to it under the Bercovici-Pata bijection.
+\end{theoremC}
+
+The sphere suggests a further question. From the law of $v_{11}^2$ we can recover the laws of $|v_{11}|$ and $v_{11}$, the latter by symmetrization. What happens to the moment formulae? The odd absolute moments require an infinite series. For the even moments we can determine exactly which factors survive the cancellations in the formula of \cite{bcz}.
+
+\begin{theoremD}
+Over $O_n^+$ with $n\geq2$, write $\sqrt{n+2}\,v_{11}=2\cos\theta$ with $0\leq\theta\leq\pi$ and put $c_j=-E(\cos(2j\theta))$. For every integer $k\geq0$ we have
+\[
+ E(|v_{11}|^k)=\frac{1}{(n+2)^{k/2}}
+ \left[\binom{k}{k/2}-2\sum_{j\geq1}c_j\binom{k}{k/2+j}\right],
+\]
+where the $c_j$ are rational functions of $n$ and the binomials are defined by the gamma function. For $k=2l>0$ the monic reduced denominator in $\mathbb Q(n)$ is
+\[
+ \prod_{d=2}^{l+1}\ \prod_{\substack{1\leq a<d\\ \gcd(a,2d)=1}}
+ \left(n+2\cos\frac{\pi a}{d}\right)
+\]
+and all its roots are simple.
+\end{theoremD}
+
+Let us go back to the overlap. If we are given its law, can we recover the space on which we started? Theorem B gives the same answer for a set of $n^2$ points and a matrix algebra of size $n$. Let us observe the action itself via the variables of Diaconis and Shahshahani~\cite{ds}, studied for easy quantum groups in \cite{bcs}.
+
+Let $u$ be the matrix of the canonical action of $S_F^+$ on $C(F)$ in an orthonormal basis for $T$. With $h$ denoting Haar integration, put
+\[
+ X_j=Tr(u^j),\qquad X=X_1,\qquad Y=X_2.
+\]
+For a permutation $X$ counts the fixed points and $Y$ counts the points lying on cycles of length $1$ or $2$. In the free case the means are $1$ and $2$ for every $F$ with $N\geq4$. The joint moments contain considerably more information.
+
+\begin{theoremE}
+For a finite quantum space $F$ of size $N\geq4$, the joint Haar law of
+\[
+ X=Tr(u),\qquad Y=Tr(u^2)
+\]
+determines $C(F)$ up to $*$-isomorphism, including its dimension. Once $N$ is known, the moments $h(Y^gX)$ with $1\leq g<\lfloor\sqrt N\rfloor$ suffice.
+\end{theoremE}
+
+For instance, if $s$ is the number of matrix summands, we have
+\[
+ h(YX)=3-\frac{N(N-s)}{(N-1)(N-2)}.
+\]
+Already this moment distinguishes $\mathbb C^{n^2}$ from $M_n$. For a fixed $N$ we can recover successively the numbers $\sum_i d_i^{2-2g}$. After division by $N$ these are the moments of the probability measure
+\[
+ \lambda_F=\frac1N\sum_i d_i^2\delta_{1/d_i^2}.
+\]
+Thus each block is weighted by the fraction of the algebra that it occupies. The $2$ spaces in our puzzle give $\delta_1$ and $\delta_{1/n^2}$.
+
+\begin{theoremF}
+As $N\to\infty$, assume that $\lambda_F$ converges weakly. The variables $X_j=Tr(u^j)$, $j\geq1$, converge jointly in $*$-moments. The limiting law of $Y$ determines the limit of $\lambda_F$ and the whole joint limit. If moreover $P,Q$ are projections with
+\[
+ m=T(P)\to\infty,\qquad p=T(Q)\to\infty,\qquad mp/N\to t>0,
+\]
+then $\sigma_{PQ}$ converges to a free Poisson variable of rate $t$, free from the limiting traces.
+\end{theoremF}
+
+We can now watch the projection and the action together. For the original puzzle take $P=Q$ and write $R=\sigma_{PP}$. Both $X$ and $R$ tend to free Poisson variables of rate $1$, free from each other. Their joint limit is therefore the same on the finite set and on the matrix algebra. Even at finite $n$ we have
+\[
+ h_{\mathbb C^{n^2}}(X^aR^b)=h_{M_n}(X^aR^b)
+\]
+for all $a,b\geq0$. The simplest word on which we can hope to see a difference is $XRXR$. We will see that this word works for every $n>2$.
+
+Write $\kappa_N(w)$ for the free cumulant of the successive letters of a word $w$ when $N=n^2$. We use infinitesimal free cumulants in the sense of F\'evrier and Nica \cite{fn}. For a mixed word the limiting cumulant vanishes, and we ask for the coefficient of $1/n$.
+
+\begin{theoremG}
+Take $C(F)=\mathbb C^{n^2}$ or $M_n$, $T(P)=n$ and $R=\sigma_{PP}$. For a word $w$ containing both $R$ and traces $X_j=Tr(u^j)$, allowing adjoints, we have
+\[
+ \lim_{n\to\infty} n\kappa_N(w)=
+ \begin{cases}
+ 1 & C(F)=\mathbb C^{n^2},\\
+ 1 & C(F)=M_n,\ w\text{ cyclically of the form }R^a X^b,\ a,b\geq1,\\
+ 0 & C(F)=M_n,\ \text{otherwise}.
+ \end{cases}
+\]
+The $2$ cases admit models reproducing all joint $*$-moments up to $O_w(n^{-2})$, using a common free Poisson summand and squares of correlated semicircular variables, respectively.
+\end{theoremG}
+
+For example, $RRXX$ and $RXRX$ have the same infinitesimal cumulant on the finite set. On the matrix algebra they give $1$ and $0$. Thus the order of the letters matters even when we use just the first trace.
+
+Finally let us go back to finite $N$ and ask whether we can recover the projection itself. For a known algebra this amounts to finding the ranks of the projections in the matrix summands, up to permutations of summands of the same size. There is one unavoidable symmetry. Indeed
+\[
+ \sigma_{1-P,1-P}=N-2T(P)+\sigma_{PP},
+\]
+so at half rank we cannot distinguish $P$ from $1-P$.
+
+\begin{theoremH}
+For $N\geq4$ the joint law of
+\[
+ X=Tr(u),\qquad Y=Tr(u^2),\qquad R=\sigma_{PP}
+\]
+determines $(C(F),P)$ up to isomorphism and, at $tr(P)=1/2$, complementation. Let $l(N)$ be the least degree sufficient for this reconstruction at fixed $N$, counting $X,R$ once and $Y$ twice. We have
+\[
+ \frac{N^{1/6}}{\sqrt{\log N}}\ll l(N)\ll N^{1/5}(\log N)^C
+\]
+for some absolute constant $C$.
+\end{theoremH}
+
+Let us explain the role of half rank in the degree question. Write $r_i$ for the rank of $P_i$ in the block $M_{d_i}$. Complementation changes the signs of the centered ranks
+\[
+ c_i=\frac{2r_i}{d_i}-1.
+\]
+At half rank we can hope to recover the even powers of these numbers, and products of $2$ odd power sums. It is important here to allow different odd exponents, and to retain the information coming from the block sizes. The quantities which appear are
+\[
+ Z_{g,j}=\sum_i d_i^{2-2g}c_i^j,\qquad g,j\geq0.
+\]
+We determine exactly which $Z_{g,2k}$ and which $Z_{a,2p+1}Z_{b,2q+1}$ suffice to describe the joint moments up to any given degree. There is a similar description away from half rank.
+
+For instance, take $8$ copies of $M_3$ and consider the projections given by the rank lists
+\[
+ (0,2,2,2,0,2,2,2),\qquad (0,2,2,2,3,1,1,1).
+\]
+The even centered power sums agree. The $2$ values of $Z_{0,3}$ are $-16$ and $0$. The first distinction comes from $Z_{0,3}^2$, at degree $11$. Even for equal blocks we are led to the Prouhet-Tarry-Escott problem on equal sums of powers. See Borwein and Ingalls~\cite{bi}.
+
+In general each block $M_d$ with a projection of rank $r$ gives a lattice point $(d,r)$ and contributes $d^2$ to the dimension. The upper bound in Theorem H uses the geometry of the convex hull of these points and an estimate of Binyamini, Cluckers and Novikov~\cite{bcn} for integer points on a curve.
+
+The paper is organized as follows. In Sections 1 and 2 we compare the laws and their partition formulae. In Sections 3 and 4 we study overlaps, limiting laws and absolute moments. Sections 5 and 6 deal with traces of powers and infinitesimal free probability. In Sections 7-9 we recover the projections. In Sections 10-12 we study the degree required for reconstruction.
+
+\section{Four laws on the unit interval}
+
+The classical hypergeometric law describes sampling without replacement. If $g$ is a uniform random permutation and $A,B\subset\{1,\ldots,N\}$ have sizes $m,p$, the number of successes is $|A\cap g(B)|$. The corresponding sum of matrix entries makes sense as well for a quantum permutation.
+
+We use the formalism of Woronowicz \cite{wo1,wo2} with $S^2=id$, so that Haar integration, denoted by $h$ or $\int_G$, is tracial. The free quantum groups are those of Wang \cite{wa1,wa2}. We write $v$ for the fundamental matrix of $O_n$ or $O_n^+$ and $u$ for those of the unitary and permutation groups. All laws below are Haar laws.
+
+\begin{definition}
+For $0\leq m,p\leq N$ the hypergeometric law of parameters $(N,m,p)$ and its free analogue are the laws of
+\[
+ \sigma_{mp}=\sum_{i=1}^m\sum_{j=1}^p u_{ij}
+\]
+over $S_N$ and $S_N^+$, respectively.
+\end{definition}
+
+The free law was introduced in \cite{bbc}. We use $\kappa$ for the fourth centered moment divided by the square of the variance, without subtracting $3$. Let $(x)_j=x(x-1)\ldots(x-j+1)$, with $(x)_0=1$.
+
+\begin{proposition}
+For $N\geq4$ and $0<m,p<N$ put $A=m(N-m)$ and $B=p(N-p)$. The classical and free hypergeometric laws have common mean, variance and third centered moment
+\[
+ E=\frac{mp}{N},\qquad V=\frac{AB}{N^2(N-1)},\qquad
+ \mu_3=\frac{AB(N-2m)(N-2p)}{N^3(N-1)(N-2)}.
+\]
+Their kurtoses are given by
+\[
+\begin{aligned}
+ \kappa&=\frac{(N-1)[N^3(N+1)-6N^2(A+B)+3(N+6)AB]}{(N-2)(N-3)AB},\\
+ \kappa^+&=\frac{(N-1)[N^5-N^2(5N-2)(A+B)+(2N^2+15N-6)AB]}
+ {(N-2)(N^2-3N+1)AB}.
+\end{aligned}
+\]
+We have $\kappa>\kappa^+$ exactly when $2\leq m,p\leq N-2$. In all other cases the $2$ laws coincide.
+\end{proposition}
+
+\begin{proof}
+Write $\xi_\pi$ for the sum of the basis tensors with indices constant on each block of $\pi$. The Haar average of $u^{\otimes k}$ projects onto the span of these vectors for $\pi\in P(k)$ in the classical case, and for $\pi\in NC(k)$ in the free case \cite{bc2,bsp}. Here $P(k)$ consists of all partitions and $NC(k)$ of the noncrossing ones. The moment is the matrix coefficient of the projection between $\mathbf 1_J^{\otimes k}$ and $\mathbf 1_I^{\otimes k}$, where $I,J$ are the initial segments of sizes $m,p$.
+
+For $k\leq3$ the projections agree. For $k=4$ the only missing partition is $c=13|24$. Let $h_\tau$ be the sum over indices with equality partition exactly $\tau$. These vectors are orthogonal with squared norms $(N)_{|\tau|}$, where $|\tau|$ counts the blocks. Put
+\[
+ y=\frac{h_{13|24}}{(N)_2}
+ -\frac{h_{13|2|4}+h_{24|1|3}}{(N)_3}
+ +\frac{h_{1|2|3|4}}{(N)_4}.
+\]
+Since $\xi_\pi=\sum_{\tau\geq\pi}h_\tau$, inclusion-exclusion gives $\langle\xi_\pi,y\rangle=\delta_{\pi c}$. Thus the difference of the $2$ projections is the projection onto $\mathbb C y$. We have
+\[
+ \|y\|^2=\frac{N^2-3N+1}{(N)_4},\qquad
+ \langle\mathbf 1_I^{\otimes4},y\rangle
+ =\frac{(m)_2}{(N)_2}-2\frac{(m)_3}{(N)_3}+\frac{(m)_4}{(N)_4}
+ =\frac{(m)_2(N-m)_2}{(N)_4}.
+\]
+Using the same formula for $J$ gives the fourth moment difference
+\[
+ M_4-M_4^+=
+ \frac{(m)_2(N-m)_2(p)_2(N-p)_2}{(N)_4(N^2-3N+1)}.
+\]
+Classically, counting ordered samples gives $E((\sigma_{mp})_j)=(m)_j(p)_j/(N)_j$ for $j\leq4$. Expanding ordinary powers in falling factorials gives the stated $E,V,\mu_3,\kappa$, and subtracting the last difference divided by $V^2$ gives $\kappa^+$. The inversions in \texttt{moments.py} give an independent check.
+
+For $m=1$ or $p=1$ the sum is a projection by orthogonality in a row or column. Its law is determined by the mean. Complementing the rows or columns replaces the sum by $p-\sigma_{mp}$ or $m-\sigma_{mp}$, up to relabeling, which deals with the other boundary cases.
+\end{proof}
+
+We now specialize to $N=n^2$ and compare the resulting law with the laws of squared coordinates on the real and complex spheres.
+
+\begin{definition}
+For $n\geq2$ we denote by
+\[
+ \rho_n,\qquad \theta_n,\qquad \eta_n,\qquad \mu_n^+
+\]
+the laws of $v_{11}^2$ over $O_n$, $|u_{11}|^2$ over $U_n$, $\sigma_{nn}/n$ over $S_{n^2}$ and $v_{11}^2$ over $O_n^+$, respectively.
+\end{definition}
+
+Normalizing a real or complex standard Gaussian vector gives the uniform measure on the corresponding sphere. Hence $\rho_n$ and $\theta_n$ are beta laws with parameters $(1/2,(n-1)/2)$ and $(1,n-1)$.
+
+\begin{proposition}
+Writing $M_k$ for the moment of order $k$, we have
+\begin{center}
+\renewcommand{\arraystretch}{2.05}
+\begin{tabular}{|c|c|c|c|c|} \hline
+& $M_1$ & $M_2$ & $M_3$ & $M_4$\\ \hline
+$\rho_n$&$\frac{1}{n}$&$\frac{3}{n(n+2)}$&$\frac{15}{n(n+2)(n+4)}$&$\frac{105}{n(n+2)(n+4)(n+6)}$\\ \hline
+$\theta_n$&$\frac{1}{n}$&$\frac{2}{n(n+1)}$&$\frac{6}{n(n+1)(n+2)}$&$\frac{24}{n(n+1)(n+2)(n+3)}$\\ \hline
+$\eta_n$&$\frac{1}{n}$&$\frac{2}{n(n+1)}$&$\frac{5n-7}{n(n+1)(n^2-2)}$&$\frac{15n^3-47n^2+37n-1}{n^2(n+1)(n^2-2)(n^2-3)}$\\ \hline
+$\mu_n^+$&$\frac{1}{n}$&$\frac{2}{n(n+1)}$&$\frac{5n-7}{n(n+1)(n^2-2)}$&$\frac{2(7n^2-14n+6)}{n(n+1)(n^2-2)(n^2+n-1)}$\\ \hline
+\end{tabular}
+\end{center}
+and the kurtoses converge to $15,9,4,3$, respectively.
+\end{proposition}
+
+\begin{proof}
+The first $2$ rows follow by beta integration. For the last $2$ we use Proposition 1.2 with $N=n^2,m=p=n$ and divide the moments by $n^k$. The last row uses the equality in law in \cite{bbc}. Centering and dividing gives
+\[
+\begin{aligned}
+ \kappa(\rho_n)&=\frac{3(n+2)(5n^2-13n+12)}{(n-1)(n+4)(n+6)},\\
+ \kappa(\theta_n)&=\frac{3(n+1)(3n^2-7n+6)}{(n-1)(n+2)(n+3)},\\
+ \kappa(\eta_n)&=\frac{2(n+1)(2n-3)(n^3-3n^2+4n-3)}{(n-1)(n^2-2)(n^2-3)},\\
+ \kappa(\mu_n^+)&=\frac{(n+1)(3n^4-11n^3+19n^2-18n+6)}{(n-1)(n^2-2)(n^2+n-1)}.
+\end{aligned}
+\]
+Taking leading coefficients gives the limits.
+\end{proof}
+
+For comparison with the puzzle in \cite{fp}, the common skewness of $\eta_n$ and $\mu_n^+$ is
+\[
+ \frac{\mu_3}{V^{3/2}}=\frac{(n-2)^2}{n^2-2}\sqrt{\frac{n+1}{n-1}}.
+\]
+Skewness is unchanged by a positive rescaling. At $n=2$ the law $\rho_2$ is arcsine on $[0,1]$, $\theta_2$ is uniform there and $\eta_2=(\delta_0+4\delta_{1/2}+\delta_1)/6$.
+
+\begin{theorem}
+The law $\mu_n^+$ is also the law of $u_{11}u_{11}^*$ over $U_n^+$ and of $\sigma_{nn}/n$ over $S_{n^2}^+$. Writing $\Delta_k(\lambda)=M_k(\lambda)-M_k(\mu_n^+)$, we have
+\[
+\begin{aligned}
+ \Delta_2(\rho_n)&=\frac{n-1}{n(n+1)(n+2)},\\
+ \Delta_3(\theta_n)&=\frac{(n-1)(n-2)}{n(n+1)(n+2)(n^2-2)},\\
+ \Delta_4(\eta_n)&=\frac{(n-1)^3(n^2-n-1)}{n^2(n+1)(n^2-2)(n^2-3)(n^2+n-1)}.
+\end{aligned}
+\]
+These are the first nonzero differences for $n\geq3$. At $n=2$ we have $\theta_2=\mu_2^+$.
+\end{theorem}
+
+\begin{proof}
+The identification for $S_{n^2}^+$ follows from \cite{bbc}. In the free complexification model \cite{ba1} we have $u=zv$ with $z$ a Haar unitary free from $v$. Thus $u_{11}u_{11}^*=zv_{11}^2z^*$ has the law of $v_{11}^2$. The differences follow by subtraction in Proposition 1.4. At $n=2$ the law $\mu_2^+$ is uniform on $[0,1]$ by \cite{bcz}, and the same holds for $\theta_2$ by the beta formula.
+\end{proof}
+
+\section{The Catalan numbers}
+
+Let $w$ be a finite dimensional unitary corepresentation of a compact quantum group $G$ on $H$. For $\xi\in H$ consider the diagonal coefficient $w_\xi=\sum_{ij}\bar{\xi}_iw_{ij}\xi_j$. With scalar products linear on the left we have
+\[
+ \int_G w_\xi^k=\langle P_k\xi^{\otimes k},\xi^{\otimes k}\rangle,
+ \qquad P_k=(id\otimes h)(w^{\otimes k}),
+\]
+where $P_k$ is the orthogonal projection onto $Fix(w^{\otimes k})$. If this space has a basis $\{\xi_\pi\mid\pi\in \mathcal D(k)\}$ with real Gram matrix $G_k$ and real coefficients $c_\pi=\langle\xi^{\otimes k},\xi_\pi\rangle$, the Weingarten formula reads
+\[
+ \int_G w_\xi^k=\sum_{\pi,\nu\in \mathcal D(k)}c_\pi c_\nu W_k(\pi,\nu),
+ \qquad W_k=G_k^{-1}.
+\]
+We use the vectors $\xi_\pi$ from Section 1. Write $P_2(2k)$ for the pairings, $\mathcal P_2(2k)$ for those matching odd with even points, and $P(k)$ for the partitions. We use $NC$ in place of $P$ to impose the noncrossing condition. All joins are taken in the lattice of all partitions.
+
+\begin{proposition}
+For the $6$ coefficients in Definition 1.3 and Theorem 1.5 we have
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|c|c|} \hline
+$G$&$w$&$\xi$&$\mathcal D(k)$&$|\mathcal D(k)|$\\ \hline
+$O_n$&$v\otimes v$&$e_1\otimes e_1$&$P_2(2k)$&$1,3,15,105$\\ \hline
+$U_n$&$u\otimes\bar u$&$e_1\otimes e_1$&$\mathcal P_2(2k)$&$1,2,6,24$\\ \hline
+$S_{n^2}$&$u$&$n^{-1/2}\sum_{i\leq n}e_i$&$P(k)$&$1,2,5,15$\\ \hline
+$O_n^+$&$v\otimes v$&$e_1\otimes e_1$&$NC_2(2k)$&$1,2,5,14$\\ \hline
+$U_n^+$&$u\otimes\bar u$&$e_1\otimes e_1$&$\mathcal{NC}_2(2k)$&$1,2,5,14$\\ \hline
+$S_{n^2}^+$&$u$&$n^{-1/2}\sum_{i\leq n}e_i$&$NC(k)$&$1,2,5,14$\\ \hline
+\end{tabular}
+\end{center}
+where the last column counts the spanning vectors at $k=1,2,3,4$. For pairings we have $G_k(\pi,\nu)=n^{|\pi\vee\nu|}$ and $c_\pi=1$, while $G_k(\pi,\nu)=n^{2|\pi\vee\nu|}$ and $c_\pi=n^{|\pi|-k/2}$ for partitions on $k$ points.
+\end{proposition}
+
+\begin{proof}
+The spanning results are the classical invariant tensor descriptions and their free analogues \cite{bc1,bc2,bsp}. For the classical integration formulae see Collins and \'Sniady \cite{csn} and Weingarten \cite{wei}. A scalar product counts the index choices on each component of the join. Contracting with the specified vector gives the values $c_\pi$.
+
+In the free rows these are bases for all $k$ and $n\geq2$. In the classical rows the vectors can be dependent. For example $P(k)$ is a basis index set only for $k\leq n^2$. The orthogonal projection description works in every dimension, and we only invert classical Gram matrices in the range of independence.
+\end{proof}
+
+We use the convention $k!!=(k-1)(k-3)\ldots$ of \cite{fp}. Thus $(2k)!!=1\cdot3\ldots(2k-1)$. The classical counts are $(2k)!!,k!$ and the Bell number $B_k$. In the $3$ free cases we have the Catalan number $C_k=\binom{2k}{k}/(k+1)$. Equality of cardinalities alone would leave the Gram matrices to be compared.
+
+\begin{theorem}
+We have $\mathcal{NC}_2(2k)=NC_2(2k)$, and fattening gives a bijection $NC(k)\to NC_2(2k)$, $\pi\to\pi'$ with
+\[
+ |\pi'\vee\nu'|=k+2|\pi\vee\nu|-|\pi|-|\nu|.
+\]
+Under these identifications the $3$ free moment formulae coincide term by term.
+\end{theorem}
+
+\begin{proof}
+Each string of a noncrossing pairing encloses an even number of points. This proves the first assertion and identifies the orthogonal and unitary integrals.
+
+Replace $i$ by $2i-1,2i$. In each block join $2i$ to $2j-1$ where $j$ follows $i$ in cyclic order in the block. The resulting pairing is noncrossing. Contracting the adjacent pairs of points recovers the original blocks as components. This proves injectivity and the Catalan count gives surjectivity.
+
+Draw the blocks of $\pi$ and $\nu$ as stars in opposite hemispheres with the $k$ points on the equator. Joining the stars through these points gives a planar graph with $|\pi|+|\nu|$ vertices, $k$ edges and $|\pi\vee\nu|$ components. The boundary circles of a small regular neighborhood follow the $2$ fattened pairings. Their number is twice the number of components minus the Euler characteristic, giving the stated identity. See also \texttt{fattening.py}.
+
+Using subscripts for the number of points and the loop parameter, we obtain
+\[
+ G_{2k,n}(\pi',\nu')=n^{k-|\pi|-|\nu|}G_{k,n^2}(\pi,\nu),\qquad
+ W_{2k,n}(\pi',\nu')=n^{|\pi|+|\nu|-k}W_{k,n^2}(\pi,\nu).
+\]
+The last power of $n$ is exactly $c_\pi c_\nu$ in the permutation case.
+\end{proof}
+
+We can summarize the situation by the following diagram.
+\[
+\begin{tikzpicture}[magenta,thick,>=stealth]
+\node[black] (a) at (-4.2,1.5) {$\rho_n\ :\ O_n\ ,\ (2k)!!$};
+\node[black] (b) at (0,1.5) {$\theta_n\ :\ U_n\ ,\ k!$};
+\node[black] (c) at (4.2,1.5) {$\eta_n\ :\ S_{n^2}\ ,\ B_k$};
+\node[black] (d) at (0,0) {$\mu_n^+\ :\ C_k$};
+\draw[->] (a) to (d);
+\draw[->] (b) to (d);
+\draw[->] (c) to (d);
+\end{tikzpicture}
+\]
+The first extra diagram is the crossing pairing on $4$ points in the real case, the matching $14|25|36$ in the complex case, and the crossing partition $13|24$ in the permutation case. A priori one might have equality again much later.
+
+\begin{theorem}
+For $\lambda=\rho_n,\theta_n,\eta_n$ put $d=2,3,4$, respectively. With $\Delta_k(\lambda)=M_k(\lambda)-M_k(\mu_n^+)$ we have
+\[
+ \Delta_k(\lambda)\ \geq\ \binom{k}{d}n^{d-k}\Delta_d(\lambda)
+ \qquad(k\geq d).
+\]
+For $n\geq3$ the classical moments agree with the free ones precisely through orders $1,2,3$, respectively, and are strictly larger thereafter.
+\end{theorem}
+
+\begin{proof}
+In each comparison the free fixed space is a subspace of the classical one. Let $e$ be the common invariant unit vector, namely $n^{-1/2}\sum_i e_i\otimes e_i$ for the pairings and $n^{-1}\sum_{i=1}^{n^2}e_i$ for the partitions. Write $\xi=e/\sqrt n+\zeta$ with $\zeta\perp e$. The coefficient of $\zeta$ is the centered variable $w_\xi-1/n$. Consequently the difference $\delta_j$ of the centered moments is
+\[
+ \delta_j=\|(P_{j,\mathrm{cl}}-P_{j,+})\zeta^{\otimes j}\|^2\geq0.
+\]
+By Theorem 1.5 it vanishes for $j<d$ and $\delta_d=\Delta_d$. Expanding around the mean gives $\Delta_k=\sum_{j=0}^k\binom{k}{j}n^{j-k}\delta_j$, proving the result.
+\end{proof}
+
+One might still wonder why the classical groups $O_n$ and $U_n$ both occur. Squaring a real coordinate brings us to the projective action. The order of passing to the classical and projective versions matters.
+
+\begin{theorem}
+The variable $v_{11}^2$ belongs to the projective algebra, and
+\[
+ PO_n\subset PU_n\subset PO_n^+=PU_n^+=S_{M_n}^+.
+\]
+Here $S_{M_n}^+$ is the quantum automorphism group of $M_n(\mathbb C)$ with its normalized trace. Its classical version is $PU_n$. The restrictions to $PO_n$ and $PU_n$ have laws $\rho_n$ and $\theta_n$. The quantum group $S_{n^2}^+$ is a cocycle twist of $PO_n^+$.
+\end{theorem}
+
+\begin{proof}
+The action $a\to vav^t$ identifies $PO_n^+$ with $S_{M_n}^+$ by \cite{ba2}. The adjoint action of $U_n^+$ gives the intermediate projective group, hence equality. Every classical automorphism of $M_n(\mathbb C)$ is inner and the coefficient at $e_{11},e_{11}$ of $a\to UaU^*$ is $|U_{11}|^2$. The twisting result is from \cite{bbc}. At $n=2$ we have $S_{M_2}^+=PU_2=SO_3$ by \cite{ba2}, giving the asserted uniform law.
+\end{proof}
+
+In the permutation picture the multiplication of $\mathbb C^{n^2}$ satisfies $m\Sigma=m$, where $\Sigma$ is the flip. The multiplication of $M_n(\mathbb C)$ does not satisfy this relation. We next examine what the common planar calculation can see of the multiplication.
+
+\section{Overlaps and their limits}
+
+Let us consider the quantum automorphism groups of Wang \cite{wa2}. The same trace formula will count points of a finite set and ranks in a matrix algebra.
+
+\begin{definition}
+A finite quantum space $F$ is specified by a finite dimensional $C^*$-algebra
+\[
+ C(F)=\bigoplus_{i=1}^s M_{d_i}(\mathbb C),\qquad
+ |F|=N=\sum_i d_i^2,\qquad T(x)=N\,tr(x)=\sum_i d_i Tr(x_i).
+\]
+Here $tr$ is the canonical tracial state. For an action $\Phi:C(F)\to C(F)\otimes C(G)$ preserving $tr$ and projections $P,Q\in C(F)$ we call
+\[
+ \sigma_{PQ}=(T\otimes id)((P\otimes1)\Phi(Q))
+\]
+the overlap of $P,Q$ under this action. We denote the universal quantum group acting in this way by $S_F^+$.
+\end{definition}
+
+The overlap is positive. Indeed we can insert a second factor $P\otimes1$ on the right, by traciality in the first leg. For a finite set and $P=\mathbf 1_A,Q=\mathbf 1_B$ we recover the sum over $A\times B$. For $C(F)=M_n(\mathbb C)$ and $g=Ad(U)$ we obtain
+\[
+ \sigma_{PQ}(g)=n\,Tr(PUQU^*).
+\]
+For $P=Q=e_{11}$ this is $n|U_{11}|^2$. The quantum action gives $nv_{11}^2$ in the same position.
+
+Use the scalar product $\langle a,b\rangle=T(ab^*)$ on $C(F)$ and let $u$ be the unitary matrix implementing the action of $S_F^+$ in an orthonormal basis. We first describe its fixed tensors.
+
+\begin{proposition}
+For $N\geq4$ a basis of $Fix(u^{\otimes k})$ is given by the vectors $\xi_\pi$, $\pi\in NC(k)$, defined by
+\[
+ \langle x_1\otimes\ldots\otimes x_k,\xi_\pi\rangle
+ =T_\pi(x_1,\ldots,x_k)=\prod_{b\in\pi}T\left(\prod_{i\in b}x_i\right),
+\]
+with each product inside the trace taken in increasing index order. Their Gram matrix is $G_{kN}(\pi,\nu)=N^{|\pi\vee\nu|}$.
+\end{proposition}
+
+\begin{proof}
+The fixed space description follows from \cite{ba2} and the partition description of Pittau \cite{pit}. Indeed the ordered block forms are made from multiplication and the trace, with inner blocks evaluated first. Changing from $tr$ to $T$ rescales the forms by nonzero scalars. We give the Gram calculation as it will be useful again.
+
+In a summand $M_a$ use the orthonormal basis $e_{ij}/\sqrt a$. A block of length $l$ contributes $a^{1-l/2}$ when each column index equals the following row index cyclically, and zero otherwise. The equalities are exactly the strings in the fattening of this block. In a component of $\pi\vee\nu$ all matrix units must belong to the same summand. If the component has $m$ positions and $b,c$ blocks on the $2$ sides, Theorem 2.2 gives $m+2-b-c$ free indices. The contribution of this summand is
+\[
+ a^{b+c-m}a^{m+2-b-c}=a^2.
+\]
+Summing over the summands yields $N$ independently on each component. This proves the formula and also gives independence from the case of $\mathbb C^N$. See \texttt{spaces.py} for examples and De Rijdt and Vander Vennet \cite{drv} for monoidal equivalence.
+\end{proof}
+
+There is a useful distinction between the ordered products in this proposition and powers of a single projection. For the latter only the trace survives.
+
+\begin{theorem}
+For $|F|=N\geq4$ and any projections $P,Q\in C(F)$, the overlap $\sigma_{PQ}$ over $S_F^+$ has the free hypergeometric law of parameters
+\[
+ (N,m,p)=(N,T(P),T(Q)).
+\]
+In particular for $C(F)=M_n(\mathbb C)$ and ranks $r,s$ it has the law of
+\[
+ n\sum_{i\leq r}\sum_{j\leq s}v_{ij}^2
+\]
+over $PO_n^+$, with parameters $(n^2,nr,ns)$. The equality of variables holds for the standard initial diagonal projections.
+\end{theorem}
+
+\begin{proof}
+We have $m=\sum_i d_i\,rank(P_i)$ and similarly for $p$, so both are integers. In an orthonormal basis $(e_a)$ write $P=\sum_a p_a e_a$, $Q=\sum_b q_b e_b$. Then $\sigma_{PQ}=\sum_{ab}\bar p_a u_{ab}q_b$. Using the Haar projection and Proposition 3.2 gives
+\[
+ \int_{S_F^+}\sigma_{PQ}^k
+ =\langle P_k Q^{\otimes k},P^{\otimes k}\rangle
+ =\sum_{\pi,\nu\in NC(k)}W_{kN}(\pi,\nu)m^{|\pi|}p^{|\nu|},
+\]
+where $W_{kN}=G_{kN}^{-1}$. Indeed $T_\pi(P,\ldots,P)=m^{|\pi|}$, and similarly for $Q$. This is precisely the formula for $\mathbb C^N$. The variables are bounded and their moments determine their laws.
+
+For the matrix algebra use $\Phi(e_{jj})=\sum_{kl}e_{kl}\otimes v_{kj}v_{lj}$ with the indicated diagonal projections. The assertion for arbitrary projections follows from the first part.
+\end{proof}
+
+The same argument gives the mixed moments of overlaps $\sigma_{P_i Q_i}$. In the preceding sum we replace $m^{|\pi|}p^{|\nu|}$ by
+\[
+ \overline{T_\pi(P_1,\ldots,P_k)}\,T_\nu(Q_1,\ldots,Q_k).
+\]
+In particular if the $P_i$ commute among themselves and the $Q_i$ commute among themselves, each family can be realized by subsets of an $N$-point set. Give each atom of its Boolean algebra as many points as its $T$-value. The mixed moments then agree with those of the corresponding corners over $S_N^+$. For the diagonal matrix units of $M_n$ this recovers the joint law of \cite{bbc},
+\[
+ (v_{ij}^2)_{ij}\ \sim\
+ \left(\frac1n\sum_{a,b=1}^n u_{ia,jb}\right)_{ij}.
+\]
+
+The classical overlap can distinguish the algebras even at the second moment. Take $N=8$ and $T(P)=T(Q)=2$. The second moment is $4/7$ for the free law and also for the classical permutation law. For $C(F)=M_2\oplus M_2$ and $P=Q=e_{11}\oplus0$ a Haar automorphism exchanges the $2$ blocks with probability $1/2$. The overlap is then zero, and otherwise has the law of $2|U_{11}|^2$ for a Haar unitary of size $2$. Its second moment is $2/3$.
+
+Let us now compare the classical and free overlaps as the size goes to infinity. To see the effect of squaring a coordinate, draw $2k$ points in consecutive pairs, and call this pairing $\sigma_k=12|34|\ldots|(2k-1,2k)$. Call $\pi\in P_2(2k)$ connected relative to these pairs when $\pi\vee\sigma_k$ has one block.
+
+\begin{proposition}
+The numbers of connected pairings in $P_2(2k)$, $\mathcal P_2(2k)$ and $NC_2(2k)$ are
+\[
+ 2^{k-1}(k-1)!,\qquad (k-1)!,\qquad 1,
+\]
+respectively. The last pairing is obtained by fattening the one-block partition.
+\end{proposition}
+
+\begin{proof}
+Start at point $2$ and visit all the remaining pairs before returning to point $1$, alternating the strings of $\pi$ and $\sigma_k$. The order of the pairs can be chosen in $(k-1)!$ ways, with $2$ choices of entry at each new pair. Matching forces the entry at each step. For $\pi\in NC(k)$ Theorem 2.2 gives $|\pi'\vee\sigma_k|=|\pi|$, proving the last assertion.
+\end{proof}
+
+Denote by $p_t$ and $\pi_t$ the Poisson and Marchenko-Pastur laws of rate $t$, and by $\chi^2_t$ and $\Gamma_t$ the chi squared law with $t$ degrees of freedom and the gamma law of shape $t$ and scale $1$. All $4$ laws have mean $t$.
+
+\begin{theorem}
+Fix integers $r,s\geq1$ and put $t=rs$. As $n\to\infty$ we have the following limits in moments,
+\[
+\renewcommand{\arraystretch}{1.45}
+\begin{array}{|c|c|c|} \hline
+\text{Group}&\text{Variable}&\text{Limit}\\ \hline
+O_n & n\sum_{i\leq r,j\leq s}v_{ij}^2 & \chi^2_t\\ \hline
+U_n & n\sum_{i\leq r,j\leq s}|u_{ij}|^2 & \Gamma_t\\ \hline
+S_{n^2}&\sigma_{nr,ns}&p_t\\ \hline
+O_n^+ & n\sum_{i\leq r,j\leq s}v_{ij}^2 & \pi_t\\ \hline
+U_n^+ & n\sum_{i\leq r,j\leq s}u_{ij}u_{ij}^* & \pi_t\\ \hline
+S_{n^2}^+ & \sigma_{nr,ns} & \pi_t\\ \hline
+\end{array}
+\]
+where the first $3$ limits have classical cumulants $t2^{k-1}(k-1)!$, $t(k-1)!$, $t$, respectively, while the common free limit has free cumulants $t$ at every order $k\geq1$. Only $p_t$ corresponds to $\pi_t$ under the Bercovici-Pata bijection.
+\end{theorem}
+
+\begin{proof}
+For $U_n^+$ the model $u=zv$ of Theorem 1.5 conjugates the entire sum for $O_n^+$ by $z$. In the pairing cases $G_{2k,n}=n^k(I+O(n^{-1}))$ for fixed $k$. Each pairing $\pi$ leaves $|\pi\vee\sigma_k|$ independent row choices, and similarly for the columns. The limiting moment is therefore
+\[
+ \sum_{\pi\in \mathcal D(k)}(rs)^{|\pi\vee\sigma_k|}.
+\]
+In each classical case group the terms by the partition induced on the $k$ pairs. A component of size $j$ contributes $t$ times the corresponding connected count of Proposition 3.4. In the free case fattening gives exactly the sum of $t^{|\pi|}$ over $NC(k)$. For the moment-cumulant formulae see Nica and Speicher \cite{nsp} and Voiculescu, Dykema and Nica \cite{vdn}. The classical cumulants also follow by expanding $-(t/2)\log(1-2z)$ and $-t\log(1-z)$.
+
+For the partition cases we record an argument valid whenever $m,p,N\to\infty$ and $mp/N\to t>0$, as in \cite{bbc}. Write $a=|\pi|$, $b=|\nu|$, $l=|\pi\vee\nu|$ and set
+\[
+ B_{\pi\nu}=(m/N)^{a-l}m^{l-b}.
+\]
+This is the Gram matrix multiplied on the left by the diagonal entries $(m/N)^a$ and on the right by $m^{-b}$. Thus the exact moment is
+\[
+ \sum_{\pi,\nu}(B^{-1})_{\pi\nu}(mp/N)^{|\nu|}.
+\]
+For distinct partitions at least one of $a-l,b-l$ is positive. Since $m/N\to0$, we have $B\to I$. This leaves the sum of $t^{|\pi|}$ over $P(k)$ or $NC(k)$, as required. Finally the correspondence of Bercovici and Pata \cite{bpa} takes classical cumulants to free cumulants for the infinitely divisible laws at hand.
+\end{proof}
+
+For $r=s=1$ the $4$ limiting moment sequences are $(2k)!!$, $k!$, $B_k$ and $C_k$. From the viewpoint of geometry we are led to the real sphere and $\rho_n$. Taking the classical version of the projective action gives $\theta_n$. Following the cumulants through the large size limit gives $\eta_n$.
+
+The correspondence between the Poisson laws suggests a finite size question.
+
+\begin{question}
+Is there a finite size version of the Bercovici-Pata correspondence taking the classical hypergeometric laws to the free ones, which explains the agreement of the first $3$ moments and the crossing term at order $4$ in Proposition 1.2?
+\end{question}
+
+\section{Absolute moments and poles}
+
+On the real sphere we can study $x_1,x_1^2$ or $|x_1|$. Over $O_n^+$ these become $v_{11},v_{11}^2$ and $|v_{11}|$. Translation by $-I$ preserves Haar measure and changes the sign of $v_{11}$. Thus the plain law is the symmetrization of the absolute law. The odd moments of the latter require a little more work.
+
+In this section let $d_i$ be the dimensions of the irreducible corepresentations of $O_n^+$, given by $d_0=1$, $d_1=n$ and $d_{i+1}=nd_i-d_{i-1}$, and extend the recurrence by $d_{-1}=0$, $d_{-2}=-1$. Put
+\[
+ c_{2i}=\frac{1}{(d_{i-1}+d_{i-2})(d_i+d_{i-1})},\qquad
+ c_{2i+1}=\frac{n-2}{(d_i-d_{i-2})(d_{i+1}-d_{i-1})}
+\]
+for $i\geq1$ and $i\geq0$, respectively. For instance we have
+\[
+ c_1=\frac{n-2}{2n},\qquad c_2=\frac1{n+1},\qquad
+ c_3=\frac{n-2}{n(n^2-2)},\qquad c_4=\frac1{(n+1)(n^2+n-1)}.
+\]
+
+\begin{theorem}
+The angle law of \cite{bcz}, written with $\sqrt{n+2}\,v_{11}=2\cos\theta$ and $0\leq\theta\leq\pi$, has density
+\[
+ g(\theta)=\frac{1}{\pi}\left(1-2\sum_{j\geq1}c_j\cos(2j\theta)\right)
+ =\frac4\pi\sum_{j\geq1}c_j\sin^2(j\theta).
+\]
+In particular $E(\cos(2j\theta))=-c_j$ and
+\[
+ E((\sqrt{n+2}\,v_{11})^{2l})=\binom{2l}l-2\sum_{j=1}^lc_j\binom{2l}{l+j}
+\]
+for every integer $l\geq0$.
+\end{theorem}
+
+\begin{proof}
+For $n>2$ put $q=-t$ where $0<t<1$ and $t+t^{-1}=n$. The Fourier series of \cite{bcz}, folded from the circle onto $[0,\pi]$, gives the first expression with
+\[
+ c_j=\frac{(1+q)^2(-q)^{j-1}}{(1+q^{j-1})(1+q^{j+1})}
+ =\frac{(n-2)t^j}{(1+(-t)^{j-1})(1+(-t)^{j+1})}.
+\]
+Using $d_i=(t^{-i-1}-t^{i+1})/(t^{-1}-t)$ gives the $2$ rational formulae above. The coefficients decay geometrically. With $e_j=(1-q^j)/(1+q^j)$ we have
+\[
+ 2c_j=(-1)^{j+1}(e_{j+1}-e_{j-1})/e_1.
+\]
+Summing up to $J$ gives $1+(-1)^J(e_J-e_{J+1})/e_1$, which tends to $1$. Thus $\sum c_j=1/2$, giving the second expression.
+
+At $n=2$ the square is uniform on $[0,1]$, so that $v_{11}$ has density $|x|$ on $[-1,1]$ and $g(\theta)=|\sin 2\theta|/2$. Integrating against the cosines gives $c_{2i}=1/(4i^2-1)$ and $c_{2i+1}=0$, as also follows from $d_i=i+1$. Finally expand $(2\cos\theta)^{2l}$ and integrate.
+\end{proof}
+
+All these coefficients are positive for real $n>2$. The second expression therefore defines a probability density even for nonintegral $n>2$. As $n$ decreases to $2$ the coefficients converge termwise and their sum stays equal to $1/2$, giving convergence in $\ell^1$ and hence uniform convergence of the densities. As $n\to\infty$ we have $c_1\to1/2$, giving $g(\theta)\to2\sin^2\theta/\pi$ uniformly.
+
+For instance the fifth moment of the squared law is
+\[
+ M_5(\mu_n^+)=\frac{2(21n^3-78n^2+90n-31)}{n(n+1)(n^2-2)(n^2-3)(n^2+n-1)}.
+\]
+In general the denominator divides the meander determinant by Weingarten inversion. The question raised in \cite{bcz} is how to see this directly from the $q$-formula. We can in fact specify all the factors which remain.
+
+\begin{theorem}
+The monic reduced denominator of $E(v_{11}^{2l})$ in $\mathbb Q(n)$ is
+\[
+ \prod_{d=2}^{l+1}\ 
+ \prod_{\substack{1\leq a<d\\ \gcd(a,2d)=1}}
+ \left(n+2\cos\frac{\pi a}{d}\right)
+\]
+for every $l\geq1$. In particular all its roots are simple.
+\end{theorem}
+
+\begin{proof}
+With $n=-q-q^{-1}$, the formula of \cite{bcz} gives
+\[
+ E(v_{11}^{2l})=\frac{q+1}{(q-1)(l+1)(n+2)^l}
+ \sum_{r=-l-1}^{l+1}(-1)^r\binom{2l+2}{l+r+1}\frac{r}{1+q^r}.
+\]
+Away from $0,1,-1$ the only possible poles are primitive roots $z$ of order $2d$ with $2\leq d\leq l+1$. At such a root precisely the terms with $r=d\ (2d)$ have a pole. The residue of $r/(1+q^r)$ is $-z$ for each of them, including negative $r$. Their signs $(-1)^r$ agree and the binomials are positive. Thus every such pole occurs and is simple.
+
+At $q=-1$ the factor $q+1$ removes the possible poles. At $q=1$ write $q=\exp h$. The coefficient of $h^j$ in $r/(1+\exp(rh))$ is a constant times $r^{j+1}$. The alternating binomial sum annihilates all polynomials of degree below $2l+2$. Hence the sum vanishes to order at least $2l+1$, cancelling the zero of $(q-1)(n+2)^l$ since $n+2=-(q-1)^2/q$.
+
+By Theorem 4.1 the moment is rational in $n$. The function $n=-q-q^{-1}$ has no ramification at the poles just found and identifies precisely inverse pairs. This proves the formula. Its roots are among those of the meander determinant computed by Di Francesco, Golinelli and Guitter \cite{dfg}, giving the divisibility directly.
+\end{proof}
+
+We now turn to the absolute moments. In the following binomial coefficients we use the reciprocal gamma function at the poles, so that the usual vanishing convention holds at integer arguments.
+
+\begin{theorem}
+For every integer $k\geq0$ we have
+\[
+ E(|v_{11}|^k)=\frac{1}{(n+2)^{k/2}}
+ \left[\binom{k}{k/2}-2\sum_{j\geq1}c_j\binom{k}{k/2+j}\right],
+ \qquad
+ \binom{k}{x}=\frac{k!}{\Gamma(x+1)\Gamma(k-x+1)}.
+\]
+The sum terminates for $k=2l$. At $k=2l+1$ we have
+\[
+ \binom{2l+1}{l+1/2+j}=
+ \frac{(-1)^j(2l+1)!\,4^{l+1}}{\pi\prod_{i=0}^l((2i+1)^2-4j^2)}
+\]
+for all $j\geq0$. At $n=2$ the absolute moments are $2/(k+2)$.
+\end{theorem}
+
+\begin{proof}
+By symmetry and absolute convergence it suffices to integrate on $[0,\pi/2]$. We use
+\[
+ \int_0^{\pi/2}(2\cos\theta)^k\cos(2j\theta)\,d\theta
+ =\frac{\pi}{2}\binom{k}{k/2+j}.
+\]
+Indeed the beta integral and duplication give this at $j=0$. Integrating the derivative of $\cos^{k+1}\theta\sin((2j+1)\theta)$ gives $(k+2j+2)I_{j+1}=(k-2j)I_j$ for these integrals. This proves the formula, and the half-integer evaluation follows from the reflection formula for $\Gamma$. For $n=2$ integrate directly against $|x|\,dx$.
+\end{proof}
+
+At $k=1$ this gives
+\[
+ E(|v_{11}|)=\frac{4}{\pi\sqrt{n+2}}\left(1+2\sum_{j\geq1}\frac{(-1)^jc_j}{4j^2-1}\right).
+\]
+Classically we have $(n-1)!!/n!!$ for odd $n$, with an extra factor $2/\pi$ for even $n$, in the convention of Section 2. At large size $\sqrt n\,|v_{11}|$ becomes quarter-circular with mean $8/(3\pi)$, compared with $\sqrt{2/\pi}$ for the absolute Gaussian. See \texttt{flavors.py} for checks by quadrature and by Weingarten integration.
+
+To compare the $3$ laws with hypergeometric sums, put
+\[
+ \rho=\frac1n\sum_{i,j\leq n}u_{ij}\quad\text{over } S_{n^2}^+,\qquad
+ \tau=\frac1{\sqrt n}\sum_{i,j\leq n}w_{ij}\quad\text{over } H_{n^2}^+.
+\]
+Here $w$ is the fundamental orthogonal matrix of the hyperoctahedral quantum group \cite{bb+}, with $(w_{ij}^2)$ magic. Over the classical signed permutation group $\tau$ is $1/\sqrt n$ times a sum of $K$ independent random signs, with $K$ hypergeometric of parameters $(n^2,n,n)$.
+
+\begin{theorem}
+The squared and absolute laws are those of $\rho$ and $\sqrt\rho$. The plain law is the symmetrization of the law of $\sqrt\rho$. The same symmetrization over $S_{n^2}$ agrees through order $7$, whereas the classical sphere agrees through order $3$. The signed variable $\tau$ has the same first $3$ moments as $v_{11}$, but
+\[
+ E(\tau^4)=\frac{3n-1}{n^2(n+1)},\qquad E(v_{11}^4)=\frac{2}{n(n+1)}
+\]
+for every $n\geq2$, so the signed construction gives a different law.
+\end{theorem}
+
+\begin{proof}
+The first assertions follow by functional calculus and symmetry. The even moments of the $2$ symmetrizations are the moments of $\mu_n^+$ and $\eta_n$. The first differences therefore follow from Theorem 1.5.
+
+For $H_N^+$ the Weingarten sum runs over the noncrossing partitions with even block sizes \cite{bb+,bsp}. The odd moments vanish. For $Z=\sum_{i\leq m,j\leq p}w_{ij}$ the $2$ pairings and the one-block partition at order $4$ give
+\[
+ G=\begin{pmatrix}N^2&N&N\\N&N^2&N\\N&N&N\end{pmatrix},
+ \quad E(Z^4)=(m^2,m^2,m)G^{-1}(p^2,p^2,p)^t
+ =\frac{mp(N+2mp-2m-2p+1)}{N(N-1)}.
+\]
+Using $E(Z^2)=mp/N$ and specializing to $N=n^2,m=p=n$ gives the result.
+\end{proof}
+
+In particular $\rho$ has the law of $2(1+\cos\varphi)/(n+2)$ with $\varphi=2\theta$ and $E(\cos j\varphi)=-c_j$. Hence the support of the unscaled free hypergeometric law of parameters $(n^2,n,n)$ is $[0,4n/(n+2)]$.
+
+The distinction between the signs in these $2$ constructions is already apparent in the classical case. In the symmetrization one chooses one sign for the square root of the entire sum. In the signed permutation model one chooses a separate sign at each occupied position. Conditional on $K$, the fourth moments before scaling are $K^2$ and $3K^2-2K$, respectively. They agree only for $K=0,1$.
+
+The signed sums also have a different large size behavior. If $N,m,p\to\infty$ and $mp/N\to t>0$, the argument with $B$ in Section 3 works on the even noncrossing partitions. Thus the unscaled $Z$ tends to the symmetric compound free Poisson law with even free cumulants $t$ and odd free cumulants zero. The growth assumption matters. For $m=1,p=N$ we have $Z^2=1$ by row orthogonality, whereas the indicated limit at $t=1$ has fourth moment $3$.
+
+\section{Traces of powers}
+
+Consider again the canonical action of $S_F^+$ on $C(F)=\bigoplus_{i=1}^sM_{d_i}(\mathbb C)$, with $N=\sum_i d_i^2\geq4$. For a single overlap the block traces involve only powers of $P$ and $Q$. To detect the order of multiplication we use traces of powers of the matrix $u$ of the action. Consider the variables of Diaconis and Shahshahani \cite{ds}
+\[
+ X_j=Tr(u^j),\qquad X=X_1,\qquad Y=X_2,
+\]
+where $Tr$ is unnormalized. We can choose an orthonormal basis of self-adjoint elements, so that the entries of $u$ are self-adjoint. In particular $X,Y$ are self-adjoint. For the higher powers we keep track of the adjoints.
+
+The moments of $X$ are the Catalan numbers, by Proposition 3.2. Even the means of all the $X_j$ together give little information. To see this, let $U_\gamma$ be the permutation of tensor positions sending position $i$ to $\gamma(i)$. For a product of traces, use consecutive intervals of lengths $j_1,\ldots,j_l$ in $\{1,\ldots,k\}$, $k=\sum j_i$. Let $\gamma$ rotate each interval one step backwards for $X_j$ and forwards for $X_j^*$. Expanding the ordinary matrix traces gives
+\[
+ h(X_{j_1}^{\epsilon_1}\ldots X_{j_l}^{\epsilon_l})=Tr(U_\gamma P_k),
+ \qquad \epsilon_i\in\{1,*\}.
+\]
+Indeed each column index is the next row index in its trace, with the opposite order for an adjoint. For one trace, rotation permutes the basis of Proposition 3.2 by cyclicity of $T$. A partition invariant under rotation by one step has as blocks the cosets of a subgroup of the cyclic group. Only the discrete and one-block partitions are noncrossing among them. Thus $h(X)=1$ and $h(X_j)=2$ for all $j\geq2$.
+
+The point is that several rotations acting on disjoint intervals can change the cyclic orders within blocks. Put
+\[
+ z_g=\sum_{i=1}^s d_i^{2-2g},\qquad z_0=N,\qquad z_1=s.
+\]
+Write $c_\pi$ for the permutation cycling each block of $\pi$ in increasing order and $\#\alpha$ for the number of cycles of a permutation, including fixed points.
+
+\begin{lemma}
+For $\pi,\nu\in NC(k)$ set $\alpha=\gamma c_\pi\gamma^{-1}$ and $\beta=c_\nu$. On each orbit $B$ of the group generated by $\alpha,\beta$, define $g_B$ by
+\[
+ 2-2g_B=\#(\alpha|_B)+\#(\beta|_B)+\#((\alpha^{-1}\beta)|_B)-|B|,
+\]
+where the cycles are counted on $B$. Then $g_B$ is an integer with $0\leq 2g_B\leq |B|-1$, and
+\[
+ \langle U_\gamma\xi_\pi,\xi_\nu\rangle=\prod_B z_{g_B},\qquad
+ Tr(U_\gamma P_k)=\sum_{\pi,\nu\in NC(k)}W_{kN}(\pi,\nu)\prod_B z_{g_B}
+\]
+with the orbits and their genera taken separately for each summand.
+\end{lemma}
+
+\begin{proof}
+Make a bipartite graph with one vertex per cycle of $\alpha$ or $\beta$ and one edge per position, incident to its $2$ cycles. Give the vertices the cyclic orders of $\alpha$ and $\beta^{-1}$. Thickening the vertices to discs and the edges to strips gives an oriented surface. On a component $B$ the boundary circles are the cycles of $\alpha^{-1}\beta$, as is seen by following the $2$ sides alternately. Capping these circles gives the displayed Euler characteristic. There are at least $2$ vertices and one face, proving the bound.
+
+For the scalar product use the matrix units of Section 3. In a component of size $m$ with $v$ vertices only a single matrix summand $M_a$ can occur. The weights of the block forms give $a^{v-m}$. The column index at $i$ must be the row index both at $\alpha(i)$ and at $\beta(i)$. Thus there is one free row index per face. With $f$ faces the contribution is $a^{v-m+f}=a^{2-2g_B}$. Summing over the summands proves the product formula. The trace formula follows by expanding the orthogonal projection in the Gram basis.
+\end{proof}
+
+We give the small moments which allow the size of the algebra itself to be recovered. The first one already distinguishes the $2$ realizations in the original puzzle.
+
+\begin{proposition}
+With $\Delta=N^2-3N+1$ and $\delta=N(N-s)/((N-1)(N-2))$ we have
+\[
+ h(YX)=3-\delta,\qquad h(Y^2)=6-\delta\,\frac{N(N-4)}\Delta.
+\]
+If $s=N$ we also have $h(YX^2)=7-1/\Delta$. These moments determine $N$ and $s$.
+\end{proposition}
+
+\begin{proof}
+Write $C(F)=\mathbb C 1\oplus K$ with $K=\ker T$ of dimension $d=N-1$. Both summands are invariant. The dimensions of the fixed spaces on $K^{\otimes j}$ for $j=0,\ldots,4$ are $1,0,1,1,3$, by expanding the first $5$ Catalan numbers with the binomial formula. In computing $Tr(U_\gamma P_k)$ we can therefore sum over the subsets of positions occupied by $K$ which are preserved by $\gamma$.
+
+Write $t_j$ for the one-block tensor projected onto $K^{\otimes j}$. Let $R$ be the reversal of cyclic order, a flip at $j=3$ and $(12)(34)$ at $j=4$. Before projection the one-block tensor has squared norm $N$ and scalar product $s$ with its reversal, by Lemma 5.1. Inserting $1/\sqrt N$ in any one position shortens the trace by one and multiplies it by $1/\sqrt N$. Thus inclusion-exclusion gives
+\[
+\renewcommand{\arraystretch}{1.45}
+\begin{array}{|c|c|c|} \hline
+j&\|t_j\|^2&\|t_j\|^2-\langle Rt_j,t_j\rangle\\ \hline
+3&N-3+2/N&N-s\\ \hline
+4&N-4+6/N-3/N^2&(N-s)(1-4/N)\\ \hline
+\end{array}
+\]
+since reversal makes no difference on at most $2$ legs. For $(12)$ on $3$ positions the empty subset and the pair $\{1,2\}$ each contribute $1$. The remaining invariant line is spanned by $t_3$, giving $h(YX)=2+1-(N-s)/\|t_3\|^2$.
+
+For $(12)(34)$ the proper subsets contribute $1+2$. On $4$ $K$ positions let $A,B$ be the pairing tensors for $12|34,14|23$ in a self-adjoint orthonormal basis of $K$. Both are fixed by $(12)(34)$. We have
+\[
+ \|A\|^2=\|B\|^2=d^2,\quad \langle A,B\rangle=d,\quad
+ \langle t_4,A\rangle=\langle t_4,B\rangle=d^2/N.
+\]
+Indeed the sum of the squares of the basis elements is $(d/N)1$, as the full basis gives $1$ by the matrix unit calculation and the scalar vector contributes $1/N$. The remaining orthogonal line in the fixed space is spanned by
+\[
+ t=t_4-\frac{d}{N^2}(A+B),\qquad
+ \|t\|^2=\frac{(N-1)(N-2)\Delta}{N^3}.
+\]
+The $2$ pairings contribute $2$ and this line contributes $1-(N-s)(1-4/N)/\|t\|^2$. This gives the second formula.
+
+For $s=N$ we are on $\mathbb C^N$. On the classical fixed space at order $4$, the flip $(12)$ has trace $7$, counting the partitions it fixes. To pass to $NC(4)$ subtract the contribution of the vector $y$ of Proposition 1.2. The exact equality patterns of $y$ and its flip have only the discrete pattern in common. Hence $\langle U_{(12)}y,y\rangle=1/(N)_4$, giving $7-1/\Delta$.
+
+Finally $\delta=3-h(YX)$ is known. If $\delta>0$ the ratio $(6-h(Y^2))/\delta=1-(N+1)/\Delta$ is strictly increasing for $N\geq4$. If $\delta=0$, the last formula determines $\Delta$ and hence $N$. The value of $s$ now follows in either case.
+\end{proof}
+
+In particular the mixed moment $h(YX)$ is $3$ on $\mathbb C^{n^2}$ and $2-2/(n^2-2)$ on $M_n$. Even these $2$ limits differ. To get beyond the dimension of the center we use an odd number of positions.
+
+\begin{theorem}
+The joint law of $X=Tr(u)$ and $Y=Tr(u^2)$ recovers the finite quantum space $F$ up to isomorphism for $|F|=N\geq4$. Given $N$, it suffices to know
+\[
+ h(Y^gX),\qquad 1\leq g<\lfloor\sqrt N\rfloor,
+\]
+with no information about the other words required.
+\end{theorem}
+
+\begin{proof}
+By Proposition 5.2 we can assume $N$ known. Set $k=2g+1$, $\gamma=(12)(34)\ldots(2g-1,2g)$ and write $1_k$ for the one-block partition. We claim that
+\[
+ h(Y^g X)=W_{kN}(1_k,1_k)\,z_g+Q_{g,N}(z_0,\ldots,z_{g-1})
+\]
+where the polynomial $Q_{g,N}$ depends only on $g,N$. Indeed a component of genus $g$ in Lemma 5.1 needs all $2g+1$ positions, exactly $2$ vertices and one face. Thus both partitions must be $1_k$. Conversely for this pair let $c=(1\,2\,\ldots\,k)$. The face permutation $\gamma c^{-1}\gamma c$ is the product of $2$ matchings whose union is a path on all $k$ points. In path order the product visits the odd positions in one direction and the even positions in the other, forming a single cycle. This proves the claim.
+
+The diagonal coefficient of the inverse Gram matrix is strictly positive. Starting with $z_0=N$ we therefore obtain the successive $z_g$ by induction. Put $L=\lfloor\sqrt N\rfloor$ and let $m_a$ count the summands of size $a$. We have
+\[
+ z_g=\sum_{a=1}^L m_a a^2(a^{-2})^g,\qquad 0\leq g<L.
+\]
+This is a Vandermonde system on distinct points. It determines all multiplicities, which classify the algebra.
+\end{proof}
+
+For instance, take $M_1\oplus M_7$ and $M_5\oplus M_5$. Both have $N=50$ and $s=2$, so the first $2$ formulae of Proposition 5.2 agree. The $2$ values of $z_2$ are $1+1/49$ and $2/25$. Thus the difference of the moments $h(Y^2 X)$, in the indicated order, is
+\[
+ \left(1+\frac{1}{49}-\frac{2}{25}\right)W_{5,50}(1_5,1_5)>0.
+\]
+This example also shows why the dimension of the center alone cannot complete the reconstruction.
+
+At large size there is a further simplification. A summand $M_a$ takes up the fraction $a^2/N$ of the algebra. Record these fractions in the probability measure
+\[
+ \lambda_F=\frac1N\sum_i d_i^2\,\delta_{1/d_i^2}
+\]
+on $[0,1]$. Its moments are $z_g/N$. Mass at zero in a limit of such measures accounts for matrix blocks whose sizes tend to infinity.
+
+\begin{theorem}
+Assume $N\to\infty$ and $\lambda_F\to\lambda$ weakly. Write $b_j=\int x^j\,d\lambda(x)$, so $b_0=1$. The traces of all positive powers converge jointly in $*$-moments. For a nonempty list of traces and adjoints let $p$ count the occurrences of $X$ and $r$ the remaining entries. The limiting free cumulant is
+\[
+ \begin{cases}
+ b_r & p>0,\\
+ b_{r-1} & p=0
+ \end{cases}
+ \quad +\quad
+ \begin{cases}
+ 1 &\text{for a single entry of degree at least }2,\\
+ 1 &\text{for }X_j,X_j^*\text{ in either order with }j\geq2,\\
+ 0 &\text{otherwise},
+ \end{cases}
+\]
+where $Y^*=Y$ is understood. The limiting law of $Y$ alone determines $\lambda$ and hence all these joint limits.
+\end{theorem}
+
+\begin{proof}
+Normalize $\xi_\pi$ by $N^{-|\pi|/2}$. The normalized Gram matrix and its inverse are $I+O_k(N^{-1/2})$, and all the permuted scalar products have modulus at most one. Hence only the diagonal terms of Lemma 5.1 matter in the limit. On the diagonal the number of orbits is $|\gamma(\pi)\vee\pi|\leq|\pi|$. Each orbit contributes at most $N$, so equality is necessary. It is equivalent to $\gamma(\pi)=\pi$ as a set partition. The surviving weight is $\prod_B b_{g_B}$.
+
+Join the invariant partition to the partition into trace intervals and collapse the intervals. This gives a noncrossing partition of the list of traces, since joining adjacent points preserves noncrossing. The choices and weights factor over its blocks. Conversely one can insert the corresponding connected configurations on these blocks independently, preserving noncrossing. Thus by the moment-cumulant formula the free cumulant is the sum over the connected configurations.
+
+We spell out the count from \cite{bcs} because the weights matter here. Within each trace interval the blocks which meet it form one orbit under $\gamma$. Connectedness implies that all blocks form one orbit, say of length $q$, and each interval visits them periodically. For $q>1$ a repeated visit in one interval gives a crossing between $2$ consecutive blocks in this periodic order. Thus every interval has length $q$ and meets each block once. Three intervals are impossible, since among $3$ orders of any $2$ blocks $2$ orders agree, making a crossing. For one interval we obtain the discrete partition. For $2$ intervals we obtain the unique nested matching, invariant exactly for opposite rotations or for length $2$. All these extra contributions have weight one.
+
+It remains to compute the weight for $q=1$. Let $c$ be the long cycle, $c_0$ the product of the forward cycles on the intervals and $\tau$ the cycle of the initial points of the intervals. Then $c=\tau c_0$, and $c_0$ commutes with $\gamma$. The face count is the number of cycles of
+\[
+ \gamma c\gamma^{-1}c^{-1}=(\gamma\tau\gamma^{-1})\tau^{-1},
+\]
+since this permutation has the same cycle count as $(\gamma c\gamma^{-1})^{-1}c$. The cycles $\tau$ and $\gamma\tau\gamma^{-1}$ on the indicated lists have $p$ common points in the same cyclic order. If $p=0$ they are disjoint, and the number of positions minus the number of cycles of their product is $2r-2$. If $p>0$, between successive common points there are $2$ disjoint lists of equal length. The product traverses one backwards and the other forwards, giving one cycle with the terminal common point for each such gap, including an empty gap. Thus the difference is $2r$. By Lemma 5.1 the genus is $r-1$ or $r$, respectively, as asserted.
+
+Finally the free cumulants of $Y$ are $2,1+b_1,b_2,b_3,\ldots$. They give every moment of $\lambda$, which determines the measure by compactness.
+\end{proof}
+
+For the $2$ algebras of the original puzzle, let $L$ have law $\pi_1$ and let $S$ be a centered semicircular variable of variance $1$, free from $L$. The theorem gives
+\[
+\renewcommand{\arraystretch}{1.45}
+\begin{array}{|c|c|c|} \hline
+C(F)&\lambda&\text{limiting pair }(X,Y)\\ \hline
+\mathbb C^{n^2}&\delta_1&(L,1+L+S)\\ \hline
+M_n(\mathbb C)&\delta_0&(L,2+S)\\ \hline
+\end{array}
+\]
+as $n\to\infty$. The first row is the quantum permutation case of \cite{bcs}. In the second row the $2$ limiting variables are free. This difference is already visible in the mixed moment computed in Proposition 5.2.
+
+The program \texttt{traces.py} checks the small moments, the unique term of highest genus for $g=1,2,3$ and the connected configurations for all $471$ words on at most $8$ tensor positions, identifying a trace with its adjoint in degrees $1,2$.
+
+Let us now watch an overlap and the traces at the same time. Write $R=\sigma_{PQ}$ and let $E_Z$ be the trace preserving projection onto the center, so that $(E_Z A)_i=Tr(A_i)1_{d_i}/d_i$. Put $P_0=P-tr(P)1$ and similarly for $Q_0$.
+
+\begin{proposition}
+For the unnormalized overlap $R$ we have
+\[
+ \begin{aligned}
+ Cov(X,R)&=\frac{T(P_0Q_0)}{N-1},\\
+ Cov(Y,R)&=\frac{N\,T(E_Z(P_0)E_Z(Q_0))-2T(P_0Q_0)}{(N-1)(N-2)},
+ \end{aligned}
+\]
+where $Cov(A,B)=h(AB)-h(A)h(B)$ and $T=N\,tr$.
+\end{proposition}
+
+\begin{proof}
+Write $u=1\oplus w$ on $\mathbb C 1\oplus K$. The centered overlap is the coefficient of $w$ between $Q_0$ and $P_0$. With a self-adjoint orthonormal basis $(e_i)$ of $K$, the invariant line in $K^{\otimes2}$ is generated by $\sum e_i\otimes e_i$, of squared norm $N-1$. Contracting the first position gives the first identity.
+
+The invariant line in $K^{\otimes3}$ is generated by $t_3$ of Proposition 5.2. The trace of the square interchanges the first $2$ positions. Hence we must divide
+\[
+ \sum_{i,j} T(e_i e_j P_0)T(e_i e_j Q_0)
+\]
+by $\|t_3\|^2=(N-1)(N-2)/N$. Indeed $\overline{T(e_j e_i P_0)}=T(e_i e_j P_0)$ by self-adjointness and cyclicity. For a full self-adjoint orthonormal basis $(f_i)$ we have
+\[
+ \sum_i T(f_i A)T(f_i B)=T(AB),\qquad \sum_i f_i A f_i=E_Z(A).
+\]
+The first identity is the expansion in an orthonormal basis. The second follows by using the dual matrix units $e_{ij}/\sqrt a,e_{ji}/\sqrt a$ in each summand. Summing first in $i$ and then in $j$ gives $T(E_Z(P_0)E_Z(Q_0))$ for the full sum. Removing the scalar basis vector in either position subtracts $T(P_0Q_0)/N$ each time, with zero common term. This gives the second identity.
+\end{proof}
+
+For the original puzzle take $P=Q$ with $T(P)=n$ and $N=n^2$. The $2$ overlaps have exactly the same law. In both cases $Cov(X,R)=1/(n+1)$, whereas
+\[
+ Cov(Y,R)=
+ \begin{cases}
+ 1/(n+1)& C(F)=\mathbb C^{n^2},\\
+ -2/((n+1)(n^2-2))& C(F)=M_n(\mathbb C).
+ \end{cases}
+\]
+In particular even the sign changes. Both covariances tend to zero, which suggests the following more general result.
+
+\begin{theorem}
+Under the assumptions of Theorem 5.4, take arbitrary projections $P,Q$ depending on $F$, with
+\[
+ m=T(P)\to\infty,\qquad p=T(Q)\to\infty,\qquad mp/N\to t\in(0,\infty).
+\]
+The overlap $\sigma_{PQ}$ converges to a free Poisson variable of rate $t$ which is free from the whole limiting family of traces of powers.
+\end{theorem}
+
+\begin{proof}
+Expand a mixed moment using Proposition 3.2, with one position per overlap and one interval per trace as above. In the term indexed by $\pi,\nu$, draw a row vertex for each block of $\pi$ and a column vertex for each block of $\nu$. Each trace position joins a row vertex to the column vertex prescribed by the rotation of its interval. Each overlap position inserts $P$ at its row vertex and $Q$ at its column vertex, in the order of the block forms, without joining the vertices.
+
+Use the matrix $B$ of Section 3. The Weingarten entry equals
+\[
+ (B^{-1})_{\pi\nu}\,m^{-|\pi|}(m/N)^{|\nu|}.
+\]
+Give each row vertex its factor $1/m$ and each column vertex its factor $m/N$. An isolated vertex then contributes $1$ or $mp/N$, respectively, by idempotence.
+
+Consider a connected component containing edges, with $a$ row vertices, $b$ column vertices, $e$ edges and $f$ faces. Ignore the insertions to count its faces as in Lemma 5.1. In a summand $M_d$ its contraction before vertex factors is $d^{a+b-e}$ times a product of $f$ matrix traces. Indeed between successive matrix units an inserted matrix $A$ changes the equality of the adjacent indices $i,j$ into the factor $A_{ij}$. Following these indices around each face gives the trace of the ordered product on it, with the opposite orientation on the conjugated side.
+
+An empty face gives $d$. Every other trace is bounded in modulus by $d$, and also by the rank of any projection on that face, by the trace norm inequality, since all factors are contractions. As $a+b-e+f\leq2$, summing over the summands gives a bound $N$, improved to $m$ or $p$ if there is a corresponding insertion. Including vertex factors gives the bound
+\[
+ N m^{-a}(m/N)^b=m^{1-a}(m/N)^{b-1}.
+\]
+This stays bounded and tends to zero unless $a=b=1$. An insertion gives an additional factor at most $\max(m,p)/N\to0$.
+
+Now $B^{-1}\to I$. Thus we need only $\pi=\nu$, with pure overlap blocks and pure trace blocks. On the trace positions the condition $a=b=1$ says precisely that the partition is invariant under the rotations. Each overlap block gives $t$, and the trace blocks have the weights of Theorem 5.4. Joining and collapsing the trace intervals as in that proof leaves no connected configuration involving both kinds of variables. All mixed free cumulants vanish, proving the assertion.
+\end{proof}
+
+For the original puzzle this gives an explicit answer. With $P=Q$ and $T(P)=n$ let $R$ be the unscaled overlap on the $n^2$-point space or on $M_n$. Let $L,L'$ be free Poisson variables of rate $1$ and $S$ a standard semicircular variable, with $L,L',S$ freely independent. Then
+\[
+ (R,X,Y)\ \longrightarrow\
+ \begin{cases}
+ (L',L,1+L+S)&\text{on the }n^2\text{-point space},\\
+ (L',L,2+S)&\text{on }M_n
+ \end{cases}
+\]
+in joint moments. In particular $R$ has the same limit and is free from the other $2$ variables in both models. Nevertheless, by Proposition 5.5 the limits of $n\,Cov(Y,R)$ are $1$ and $0$, respectively.
+
+\section{Infinitesimal free cumulants}
+
+The $2$ answers for $n\,Cov(Y,R)$ raise a question. Does the difference persist at every order, and can it be described in terms of familiar free random variables? We work first with an arbitrary finite quantum space, using the scale
+\[
+ D=\sqrt N,\qquad \epsilon=1/D.
+\]
+We write $\kappa_N(w)$ for the free cumulant of the list of letters of a word $w$. Thus $\kappa_N(R^k)$ has $k$ arguments, whereas $h(R^k)$ is a moment.
+
+Suppose that $h_N(w)=h_\infty(w)+\epsilon h'(w)+o(\epsilon)$ for every word. Applying the moment-cumulant formula to first order gives the infinitesimal cumulants of F\'evrier and Nica \cite{fn}. More precisely, writing $\kappa_N=\kappa+\epsilon\kappa'+o(\epsilon)$ we have
+\[
+ h'(w)=\sum_{\pi\in NC(|w|)}\sum_{B\in\pi}
+ \kappa'(w|_B)\prod_{C\in\pi,\ C\ne B}\kappa(w|_C).
+\]
+Here $w|_B$ is the subword on $B$. We say that $2$ families are infinitesimally free when both $\kappa$ and $\kappa'$ vanish on every mixed list. We will first give estimates with the actual parameters of $F$, so that we need no rate of convergence of these parameters.
+
+Allow finitely many overlaps $R_a=\sigma_{P_aQ_a}$, with $T(P_a),T(Q_a)=O(D)$. For a list $W$ of overlap labels write $P_W,Q_W$ for the $2$ ordered products, with the empty products equal to $1$. Write $d_i$ for the size of the $i$-th matrix summand, $tr_i=Tr/d_i$ and $x_i=d_i^{-2}$. The trace letters are $X$ and the higher traces $X_j,X_j^*$ with $j\geq2$. A mixed word contains both an overlap and a trace.
+
+\begin{theorem}
+Let $w$ be mixed, with $s$ copies of $X$ and $r$ higher traces, counting adjoints. Erase the higher traces. If $s>0$, denote by $W_1,\ldots,W_s$ the lists of overlap labels between successive copies of $X$ in cyclic order. Then
+\[
+ D\kappa_N(w)=\frac1D\sum_i d_i^2 x_i^r
+ \prod_{l=1}^s tr_i\big((P_{W_l})_i^*(Q_{W_l})_i\big)+O_w(D^{-1}).
+\]
+If $s=0$, let $W$ be the whole list of overlap labels. Then
+\[
+ D\kappa_N(w)=\frac1D\sum_i d_i^2 x_i^{r-1}
+ \overline{tr_i((P_W)_i)}\,tr_i((Q_W)_i)+O_w(D^{-1}).
+\]
+In particular the degrees and adjoints of the higher traces affect neither leading coefficient.
+\end{theorem}
+
+\begin{proof}
+Use one position for each overlap and an interval for each trace, giving $k$ tensor positions altogether. Normalize the vectors $\xi_\pi$ of Proposition 3.2 by $D^{-|\pi|}$. In this basis the Gram matrix and its inverse satisfy
+\[
+ G_{\pi\nu}=D^{2|\pi\vee\nu|-|\pi|-|\nu|},\qquad
+ G^{-1}=I-D^{-1}H+O_k(D^{-2}),
+\]
+where $H_{\pi\nu}=1$ if one partition splits a single block of the other into $2$, and $0$ otherwise. Indeed the exponent is minus the sum of the $2$ differences in block counts from the join. The sum is one precisely for the indicated pairs.
+
+Use the graph of Theorem 5.6, giving each vertex the factor $D^{-1}$. An isolated vertex is bounded, since the absolute value of the trace of a product of projections is bounded by the trace of any factor. A component containing edges, with $v$ vertices, contributes
+\[
+ O_w(D^{2-v})\quad\text{without insertions},\qquad
+ O_w(D^{1-v})\quad\text{with insertions}.
+\]
+Indeed the proof of Theorem 5.6 uses only the norm and rank bounds on each projection. Every component with edges has at least $2$ vertices. Thus all contractions are bounded uniformly.
+
+For a split to matter at order $D^{-1}$, every component with edges must consist of $2$ vertices without insertions. The trace restrictions of the $2$ partitions then have equal block counts, and are comparable, so they coincide. This common restriction is invariant under the rotations. The split is therefore in a pure overlap block.
+
+On the diagonal, the total number of vertices incident to edges is even. Hence if one component with edges has more than $2$ vertices, the total loss is at least $D^{-2}$. With $2$ vertices per component the trace restriction is invariant. We can have at most one component with insertions at the order under consideration. A mixed block occurs on both sides, so its $2$ copies must be the $2$ vertices of this component. In particular its trace positions are fixed as a set by the rotations. They are a union of whole trace intervals.
+
+We now pass from moments to cumulants. On the diagonal join the partition to the trace intervals and collapse them, as in Theorem 5.4. For a split use the coarser of the $2$ partitions in this operation. The resulting partition of the letters is noncrossing. The choices over its blocks can be made independently, subject to retaining at most one contribution of order $D^{-1}$. Indeed expansion of a letter into an interval preserves the nesting of the blocks, and splitting a block into $2$ noncrossing parts inside it creates no crossing with another block.
+
+The terms of order one thus give products of pure cumulants. A split changes just one pure overlap factor. A mixed block on the diagonal already contains every position of the trace intervals it meets, and joining the intervals adds nothing to it. Hence it alone forms a block of the collapsed partition. Conversely a full block on any mixed subword can be inserted in this way. This gives exactly the moment-cumulant formula modulo $O_w(D^{-2})$, with the mixed cumulant given by the single full block on both sides. Its $2$ vertex factors have product $D^{-2}$.
+
+It remains to evaluate this last contraction. Work in a summand $M_d$ with matrix units $e_{ab}$. The row form is conjugated and contains the $P$'s, while the column form contains the $Q$'s. An $X$ gives the same matrix unit on both sides. A higher trace gives a string of units in the row and its cyclic shift in the column. Write the $2$ strings as $AB$ and $BA$, cutting off the first or the last unit according to the direction of rotation.
+
+Any common string of $l$ consecutive units in the same order on both sides can be replaced by one unit. Indeed there are $d^{l-1}$ choices of the inner indices, cancelling the extra $d^{-(l-1)}$ from the normalizations $e_{ab}/\sqrt d$ on the $2$ sides. After doing this for $A,B$ we use the elementary identity
+\[
+ \sum_{a,b,c,f=1}^d
+ \overline{(e_{ab}e_{cf})_{ij}}\,(e_{cf}e_{ab})_{kl}
+ =\delta_{ij}\delta_{kl}.
+\]
+The $2$ products require $b=c$ and $f=a$. Including the normalizations, each higher trace can therefore be erased at the cost of the factor $d^{-2}$. This works even when the adjacent projection products do not commute.
+
+There is a factor $d^2$ from the $2$ copies of $T$. When $s=0$ we are left with $\overline{Tr(P_W)}Tr(Q_W)$ in this summand. Otherwise write the row product cyclically as
+\[
+ e_{a_1b_1} P_{W_1}\ldots e_{a_sb_s} P_{W_s}
+\]
+and similarly in the column with the $Q$'s. The indices $b_l,a_{l+1}$ occur only in gap $l$, with $a_{s+1}=a_1$. Summing them gives $Tr(P_{W_l}^*Q_{W_l})$, divided by $d$ from the unit normalizations. Summing over the summands and using the vertex factors gives both formulae.
+\end{proof}
+
+For completeness we give the marginal terms as well. In particular there is a correction to the free Poisson law even when the $2$ parameters of the overlap are exactly equal to $D$.
+
+\begin{proposition}
+For a nonempty overlap list $W$ put $\alpha_W=T(P_W)/D$, $\beta_W=T(Q_W)/D$. For a partition $\pi$ of this list put $\alpha_\pi=\prod_{B\in\pi}\alpha_{W|_B}$, and likewise for $\beta_\pi$. We have
+\[
+ \kappa_N(W)=\overline{\alpha_W}\beta_W-
+ \frac1D\sum_{\substack{\pi\in NC(|W|)\\|\pi|=2}}
+ \big(\overline{\alpha_\pi}\beta_W+\overline{\alpha_W}\beta_\pi\big)+O_W(D^{-2}).
+\]
+For a single overlap $R=\sigma_{PQ}$, with $\alpha=T(P)/D$, $\beta=T(Q)/D$ and $t=\alpha\beta$, this gives
+\[
+ \kappa_N(R^k)=t-\frac1D\binom{k}{2}(\alpha+\beta)t+O_k(D^{-2}).
+\]
+For pure trace words the formula of Theorem 5.4 holds with $b_j=\int x^j\,d\lambda_F(x)$ up to $O_w(D^{-2})$.
+\end{proposition}
+
+\begin{proof}
+In the proof of Theorem 6.1 a connected pure overlap contribution is either the full diagonal block or a split of this block on one of the $2$ sides. This gives the first formula. For a single overlap idempotence applies, and the $2$ cuts between consecutive letters on a circle can be chosen in $\binom{k}{2}$ ways. For pure traces the diagonal terms with $2$ vertices per component give the stated formula exactly. All other terms are $O_w(D^{-2})$ by the same proof.
+\end{proof}
+
+For one overlap the $2$ formulae of Theorem 6.1 have a useful interpretation. Put
+\[
+ u_i=tr_i(P_i),\qquad v_i=tr_i(Q_i),\qquad c_i=tr_i(P_iQ_i).
+\]
+Here $0\leq c_i\leq\min(u_i,v_i)$ by compression with either projection. Consider the positive measures
+\[
+ A_N=\frac1D\sum_i d_i^2c_i\,\delta_{(x_i,c_i)},\qquad
+ B_N=\frac1D\sum_i d_i^2u_iv_i\,\delta_{x_i}
+\]
+on the unit square and unit interval, respectively. Their masses are at most $\min(\alpha,\beta)$.
+
+\begin{theorem}
+Assume $T(P),T(Q)=O(D)$ and put $R=\sigma_{PQ}$. Let $w$ be a mixed word with $r$ higher traces. When $X$ occurs, erase all higher traces and let $l$ be the number of cyclic runs of $R$ in the remaining word. We have
+\[
+ D\kappa_N(w)=
+ \begin{cases}
+ \displaystyle\int x^r y^{l-1}\,dA_N(x,y)& X\text{ occurs},\\[4pt]
+ \displaystyle\int x^{r-1}\,dB_N(x)& X\text{ is absent}
+ \end{cases}
+ \quad +O_w(D^{-1}).
+\]
+The limits of $D\kappa_N(w)$ for all mixed words exist precisely when $A_N,B_N$ converge weakly. They determine both limiting measures and vanish simultaneously precisely when $D\,Cov(X,R)$ and $D\,Cov(Y,R)$ tend to zero.
+\end{theorem}
+
+\begin{proof}
+Each nonempty gap contributes $c_i$ in the first formula of Theorem 6.1, by idempotence. In the second one we get $u_iv_i$. Taking the words
+\[
+ (RX)^lY^r\quad(l\geq1,\ r\geq0),\qquad RY^r\quad(r\geq1)
+\]
+gives all the moments of the $2$ measures. Polynomials are dense on the $2$ compact sets and the masses are bounded, proving the equivalence. The $2$ covariances give the masses up to $O(D^{-1})$ after scaling. Positivity gives the last assertion.
+\end{proof}
+
+In particular, when the $2$ marginal infinitesimal laws exist, we can test infinitesimal freeness with just these $2$ covariances. Marginal convergence at this scale is a separate issue. The profile of the algebra in Theorem 5.4 can itself vary at order $D^{-1}$.
+
+Let us apply this result to the original puzzle, with $N=n^2$ and $D=n$. On $\mathbb C^{n^2}$ take $P$ to be the indicator of $n$ points, and on $M_n$ take $P$ to have rank $1$. Thus in both cases $R=\sigma_{PP}$ has the law of $nv_{11}^2$ over $O_n^+$. The $2$ measures above take particularly simple forms.
+\[
+ \renewcommand{\arraystretch}{1.45}
+\begin{array}{|c|c|c|} \hline
+C(F)&A_N&B_N\\ \hline
+\mathbb C^{n^2}&\delta_{(1,1)}&\delta_1\\ \hline
+M_n&\delta_{(1/n^2,1/n)}&n^{-1}\delta_{1/n^2}\\ \hline
+\end{array}
+\]
+The mass of $A_N$ stays equal to one, but in the second row it moves to the origin.
+
+\begin{theorem}
+Take $C(F)=\mathbb C^{n^2}$ or $M_n$, and let $P$ be a projection with $T(P)=n$. Then $R=\sigma_{PP}$ and all the traces $X_j=Tr(u^j)$ have a joint infinitesimal law at scale $1/n$. We have $\kappa'(R^k)=-k(k-1)$ and $\kappa'=0$ on pure trace words. On a mixed word $w$, allowing adjoints, we have
+\[
+ \kappa'(w)=
+ \begin{cases}
+ 1 &\text{on }\mathbb C^{n^2},\\
+ 1 &\text{on }M_n\text{ if }w\text{ is cyclically }R^a X^b,\ a,b\geq1,\\
+ 0 &\text{on }M_n\text{ otherwise}.
+ \end{cases}
+\]
+In each case the error after the first correction is $O_w(n^{-2})$.
+\end{theorem}
+
+\begin{proof}
+For the marginal laws use Proposition 6.2 with $\alpha=\beta=1$ and with $\lambda_F=\delta_1,\delta_{1/n^2}$, respectively. For mixed words apply Theorem 6.3 to the table above. On $M_n$ the first integral is $n^{-2r-l+1}$ and the second is $n^{1-2r}$. Thus the constant term can only come from the first integral with $r=0,l=1$, as claimed.
+\end{proof}
+
+For instance $\kappa'(RRXX)=1$ in both cases, whereas $\kappa'(RXRX)$ is $1$ on the finite set and $0$ on the matrix algebra. This difference in order has a consequence for the choice of trace variables.
+
+\begin{proposition}
+On $\mathbb C^{n^2}$ the variable $R$ is infinitesimally free from the family $(X_j-X)_{j\geq2}$. On $M_n$ it is infinitesimally free from $(X_j)_{j\geq2}$. Interchanging the families fails already for the second cumulant.
+\end{proposition}
+
+\begin{proof}
+Ordinary freeness follows from Theorem 5.6. In the first case, expanding a single difference or its adjoint cancels the $2$ identical mixed infinitesimal cumulants. In the second case any higher trace gives zero. Conversely $\kappa'(RY)=1$ in the first case and $\kappa'(R,Y-X)=-1$ in the second.
+\end{proof}
+
+We can realize the whole calculation to this order with familiar variables. Put $\epsilon=1/n$ and
+\[
+ f_\epsilon(t)=t+\epsilon(2t-t^2).
+\]
+In each model take $G_2$ standard semicircular and $G_j$ standard circular for $j\geq3$, all freely independent and free from the other variables used in the construction. Our circular normalization is $E(G_jG_j^*)=1$.
+
+\begin{theorem}
+The following $2$ families reproduce every joint $*$-moment of $(R,X,X_2,X_3,\ldots)$ up to $O_w(n^{-2})$.
+
+On the finite set take freely independent free Poisson variables $A,B,J$ of rates $1-\epsilon,1-\epsilon,\epsilon$, respectively. Use
+\[
+ \widetilde R=f_\epsilon(A+J),\qquad \widetilde X=B+J,\qquad
+ \widetilde X_j=1+\widetilde X+G_j\quad(j\geq2).
+\]
+On the matrix algebra take a centered semicircular pair $S,T$ of variances $1$ and covariance $\sqrt\epsilon$. Use
+\[
+ \widetilde R=f_\epsilon(S^2),\qquad \widetilde X=T^2,\qquad
+ \widetilde X_j=2+G_j\quad(j\geq2).
+\]
+In particular the $2$ constructions have identical overlap marginals for every $n$.
+\end{theorem}
+
+\begin{proof}
+First omit $f_\epsilon$. The trace cumulants are those of Theorem 5.4 for $\lambda=\delta_1,\delta_0$, respectively, by freeness and the second cumulants of the $G_j$. Both overlap variables have law $\pi_1$. In the first model every mixed cumulant is the corresponding cumulant of $J$, hence is $\epsilon$.
+
+In the second model a higher trace kills any mixed cumulant. For $Z_1,\ldots,Z_k\in\{S,T\}$ the free Wick formula gives
+\[
+ \kappa_k(Z_1^2,\ldots,Z_k^2)=
+ \prod_{i=1}^k E(Z_i Z_{i+1}),\qquad Z_{k+1}=Z_1.
+\]
+Indeed by the cumulant formula for products of Nica and Speicher \cite{nsp}, we need the noncrossing pairings connected after joining the consecutive pairs. By fattening there is a unique such pairing, joining the second leg of each square to the first leg of the next. Thus a mixed word with $l$ cyclic runs of $S^2$ contributes $(\sqrt\epsilon)^{2l}=\epsilon^l$. This proves both mixed rules.
+
+Finally for $L$ of law $\pi_1$ we have $\kappa_k(L^2,L,\ldots,L)=k+1$. Indeed the noncrossing partitions of $k+1$ points which become connected upon joining the first $2$ points consist of the full block and the $k$ $2$-block partitions separating these points. Every contribution is one. Hence
+\[
+ \kappa_k(f_\epsilon(L),\ldots,f_\epsilon(L))
+ =1+\epsilon k(2-(k+1))+O_k(\epsilon^2).
+\]
+The change in a mixed cumulant is $O_w(\epsilon^2)$, since the coefficient of $\epsilon$ from the substitution involves mixed cumulants of polynomials in families free at $\epsilon=0$. These cumulants are polynomial in $\epsilon$ by the calculations above. Theorem 6.4 and the moment-cumulant formula finish the proof.
+\end{proof}
+
+The program \texttt{infinitesimal.py} checks the $2$ cumulant rules on all $467$ words through $6$ tensor positions, including $365$ mixed words. It also inverts the full Gram matrices over the rational function field in $1/n$ for the $168$ words through $5$ positions.
+
+\section{Recovering projections}
+
+We keep the notation $D=\sqrt N$, $X=Tr(u)$ and $Y=Tr(u^2)$. In each summand $M_{d_i}$ put $x_i=d_i^{-2}$ and $tr_i=Tr/d_i$. Theorem 6.3 shows that one overlap sees $tr_i(P_iQ_i)$ but can lose the other moments of $P_iQ_iP_i$. To recover them we can watch $2$ overlaps under the same action. Set
+\[
+ U=\sigma_{PP},\qquad V=\sigma_{QQ},\qquad
+ H_N=\frac1D\sum_i d_i\sum_{\lambda\in Spec(P_iQ_iP_i|_{ran\,P_i})}
+ \delta_{(x_i,\lambda)},
+\]
+counting eigenvalues with multiplicity, including zeros. The second coordinates are the squared singular values of $Q_i$ on $ran\,P_i$. Equivalently they give the squared cosines of the principal angles, completed by zeros on the $P_i$ side.
+
+\begin{theorem}
+Assume $T(P),T(Q)=O(D)$. Write $W_k$ for the alternating word in $U,V$ of length $k+1$ starting with $U$. For $k,r\geq0$ we have
+\[
+ D\kappa_N(XW_kY^r)=\int x^r z^k\,dH_N(x,z)+O_{k,r}(D^{-1}).
+\]
+Thus these scaled mixed cumulants converge precisely when $H_N$ converges weakly, and recover the limiting measure.
+\end{theorem}
+
+\begin{proof}
+There is one gap in Theorem 6.1. In a fixed summand let $A_k=P_iQ_iP_i\ldots$ be the corresponding product with $k+1$ factors. We have
+\[
+ A_0^*A_0=P_i,\qquad Tr(A_k^*A_k)=Tr((P_iQ_iP_i)^k)\quad(k\geq1).
+\]
+Indeed in the reversed product followed by the product, the middle projection repeats. Removing the repetition and using cyclicity gives the stated trace. The factor $d_i^2$ times the normalized trace gives $d_i$ times the ordinary trace. The remaining assertion follows by polynomial approximation, since $H_N$ has bounded mass $T(P)/D$.
+\end{proof}
+
+For example take $L^2$ copies of $M_4$ and let $P,Q$ vanish outside the first $L$ copies. In those copies take $P$ onto the span of $e_1,e_2$. For $Q$ take the projection onto one of the following planes, using the same choice throughout the active summands.
+\[
+ span(e_1,e_3),\qquad
+ span(e_1+e_3,e_2+e_4).
+\]
+We have $D=4L$, $\alpha=\beta=2$ and $Tr(P_iQ_i)=1$ on each active summand. Thus all the marginal and mixed infinitesimal data for $R=\sigma_{PQ}$ and the traces coincide. On the other hand the $2$ measures $H_N$ are
+\[
+ \delta_{1/16}\otimes(\delta_0+\delta_1),\qquad
+ \delta_{1/16}\otimes 2\delta_{1/2}.
+\]
+In particular $\lim D\kappa_N(XUVU)$ is $1$ in the first case and $1/2$ in the second.
+
+For an arbitrary fixed family of projections $P_a$ with $T(P_a)=O(D)$ take $E$ to be the projection onto the sum of their ranges in each summand. Then $T(E)\leq\sum_a T(P_a)=O(D)$. With $U_a=\sigma_{EP_a}$, Theorem 6.1 gives for $k\geq1$
+\[
+ D\kappa_N(XU_{a_1}\ldots U_{a_k}Y^r)
+ =\frac1D\sum_i d_i x_i^r Tr((P_{a_1}\ldots P_{a_k})_i)+O_w(D^{-1}).
+\]
+The common projection $E$ thus gives all ordered traces, weighted by block size. The program \texttt{decorations.py} checks the contraction in Theorem 6.1 on noncommuting projections.
+
+We now consider the inverse problem at fixed $N\geq4$. Take one projection $P$ and put $R=\sigma_{PP}$, $m=T(P)$. Write
+\[
+ f_i=\frac{rank(P_i)}{d_i},\qquad
+ \nu_P=\frac1N\sum_i d_i^2\delta_{f_i},\qquad
+ D_j=N\int t^j\,d\nu_P(t).
+\]
+Thus $D_0=N$ and $D_1=m$. We keep $N,m$ fixed and allow the algebra itself to vary.
+
+\begin{lemma}
+For $X=Tr(u)$ and $R=\sigma_{PP}$ the joint law depends only on $N$ and $\nu_P$. In fact every moment $h(X^aR^b)$ depends only on $N,m$.
+\end{lemma}
+
+\begin{proof}
+Draw the $2$ noncrossing partitions in the $2$ hemispheres of a sphere, with their positions on the equator. Draw each block as a star. At an $X$ join the $2$ incident legs, and at an $R$ leave them cut, with a copy of $P$ at each end. This is the graph of Theorem 5.6 with all rotations trivial. In particular it is planar.
+
+Thicken each connected component separately. Its contribution before the Weingarten factor is $D_j$ if $j$ of its boundary circles carry at least one mark. Indeed by the matrix unit calculation of Lemma 5.1 and Theorem 5.6 the empty circles contribute $d_i$, and each marked circle contributes $Tr(P_i)=d_i f_i$, regardless of the number of marks. Euler's formula gives the power $d_i^2$ before the factors $f_i$. This also applies to an isolated vertex, which contributes $m$. Summing the resulting products with the Weingarten coefficients proves the first assertion.
+
+For $X^aR^b$ all cuts lie in a single gap of the equator between the uncut legs. For a fixed connected component, ignore all others. The gap lies in one complementary region, and each cut leg of this component approaches it in that region. Hence all its marks are on one boundary circle. Only $D_0,D_1$ can occur.
+\end{proof}
+
+The first possible difference is at $XRXR$. There is an exception at half rank.
+
+\begin{theorem}
+Fix $N\geq4$ and $m=T(P)$. For $2m\ne N$ the joint law of $X=Tr(u)$ and $R=\sigma_{PP}$ determines $\nu_P$. In fact it suffices to know
+\[
+ h((Xr)^k),\qquad r=R-m^2/N,\quad k\geq2.
+\]
+For $2m=N$ the entire joint law is the same for all choices of the algebra and projection of this size.
+\end{theorem}
+
+\begin{proof}
+Put $q=m/N$ and $y=P-q1$. By invariance of $T$, the variable $r$ is obtained by inserting $y$ on both sides in place of $P$. A circle carrying $l$ marks in the proof of Lemma 7.2 now gives the normalized factor
+\[
+ tr_i(y_i^l)=f_i(1-q)^l+(1-f_i)(-q)^l.
+\]
+Thus a component with $j$ marked circles contributes a linear combination of $D_0,\ldots,D_j$.
+
+In the alternating moment of order $2k$ there are just $k$ edges. A component with edges has $e-v+2\leq e$ boundary circles, with $e$ edges and $v$ vertices. To reach $D_k$ with $k\geq2$ it must have all the edges and $2$ vertices. All the $X$'s then lie in one block on each side. Any other block on either side would have to be a singleton, since joining $2$ of the intervening positions crosses the block containing all $X$'s. Such a singleton gives $T(y)=0$.
+
+For the $2$ full blocks, each of the $k$ circles carries $2$ marks, one on each side. The normalized factor is $q^2+(1-2q)f_i$. Hence
+\[
+ h((Xr)^k)=W_{2k,N}(1_{2k},1_{2k})(1-2q)^kD_k
+ +Q_{k,N,m}(D_0,\ldots,D_{k-1})
+\]
+for a polynomial independent of the algebra. The diagonal Weingarten coefficient is positive. For $2q\ne1$ induction recovers every moment, and hence $\nu_P$.
+
+Now suppose $2q=1$. Then $y^2=1/4$. For an arbitrary word in $X,r$, take disjoint regular neighborhoods of all components of the cut graph, including isolated vertices. Form a graph with one vertex per neighborhood and one per connected region of their complement. Join the $2$ incident vertices across each boundary circle. This graph is a tree, since the sphere is connected and every such circle separates it.
+
+Keep only the edges corresponding to circles carrying an odd number of marks. Every complementary region has even degree in this forest. Indeed the $2$ ends of each cut are incident to the same region, as one sees by restoring the removed part of the edge. If any edge remains, a leaf must therefore be a component of the original graph. On that component all but one of the circles carry even powers of $y$, hence scalars. The remaining circle gives a scalar multiple of $T(y)=0$ after summing over the summands. Thus only terms with even numbers of marks on every circle survive. All their factors depend only on $N$ and the diagram, proving universality.
+\end{proof}
+
+In the original puzzle $N=n^2$. The relative rank measures on $\mathbb C^{n^2}$ and $M_n$ are respectively
+\[
+ \left(1-\frac1n\right)\delta_0+\frac1n\delta_1,\qquad \delta_{1/n}.
+\]
+Thus $D_2$ equals $n$ in the first case and $1$ in the second. Using the squared norm in Proposition 5.2 we have
+\[
+ W_{4,N}(1_4,1_4)=\frac{N^3}{(N-1)(N-2)(N^2-3N+1)}.
+\]
+Indeed the reciprocal diagonal entry is the squared norm of the full block tensor after projection off the others. Projecting each leg onto $K$ removes the span of the partitions with a singleton, then we remove the $2$ pairings as in that proof. By Lemma 7.2 centering does not change the difference of the $2$ alternating moments. We obtain
+\[
+ h_{\mathbb C^{n^2}}(XRXR)-h_{M_n}(XRXR)
+ =\frac{n^4(n-2)^2}{(n+1)(n^2-2)(n^2-n-1)(n^2+n-1)}.
+\]
+The leading term $1/n$ agrees with Theorem 6.4. At $n=2$ the equality extends to the entire joint law of $X,R$, even though adding $Y$ separates the $2$ algebras by Proposition 5.2.
+
+Finally we can combine the $2$ reconstructions. The measure $\nu_P$ groups together all matrix summands with the same relative rank. The powers of $Y$ allow us to sort these ranks according to the sizes of the summands.
+
+\begin{theorem}
+Let $N=\dim C(F)\geq4$, $P\in C(F)$ be a projection and $R=\sigma_{PP}$. If $2T(P)\ne N$, the joint law of
+\[
+ X=Tr(u),\qquad Y=Tr(u^2),\qquad R
+\]
+determines the pair $(C(F),P)$ up to $*$-isomorphism. Once the law of $(X,Y)$ and the mean of $R$ are given, it suffices to know
+\[
+ h(Y^g(Xr)^k),\qquad g\geq0,\quad k\geq1,\quad 2g+k\leq 3L-2,
+\]
+where $L=\lfloor\sqrt N\rfloor$ and $r=R-h(R)$.
+\end{theorem}
+
+\begin{proof}
+Theorem 5.3 gives the algebra and $h(R)=m^2/N$ gives $m=T(P)$. Put $q=m/N$, $y=P-q1$ as before. We claim that we can recover
+\[
+ D_{g,k}=\sum_i d_i^{2-2g}f_i^k.
+\]
+We already know $D_{g,0}=z_g$ and $D_{0,1}=m$. Proceed by induction on $2g+k$ for $k\geq1$.
+
+The contraction for $Y^g(Xr)^k$ has $2g+k$ edges. A component with $e$ edges, $v$ vertices, genus $a$ and $b$ marked boundary circles contributes a linear combination of $D_{a,j}$ for $0\leq j\leq b$. Indeed its power of $d_i$ is $2-2a$ before the normalized factors $tr_i(y_i^l)$, each affine in $f_i$. By Euler's formula, for $e>0$ we have
+\[
+ 2a+j\leq 2a+b\leq e-v+2\leq e.
+\]
+Isolated vertices give known traces of powers of $y$. Equality with $2g+k$ therefore requires a single component containing all edges, with just $2$ vertices. Every trace position belongs to the same block on each side. As in Theorem 7.3 all omitted $r$'s would be singletons and give zero, since there is a trace position between successive $r$'s.
+
+For the $2$ full blocks the matrix unit calculation in Theorem 6.1 is exact before the Gram factor. It applies to $y$ without any rank assumption, since erasing a higher trace is a matrix identity. Each $Y$ gives $d_i^{-2}$ and each of the $k$ gaps gives $tr_i(y_i^2)=q^2+(1-2q)f_i$. With $l=2g+2k$ tensor positions we obtain
+\[
+ h(Y^g(Xr)^k)=W_{l,N}(1_l,1_l)(1-2q)^kD_{g,k}
+  +Q(D_{a,j}:2a+j<2g+k).
+\]
+Here $Q$ is a polynomial determined by $N,m,g,k$. The leading coefficient is nonzero. Induction therefore gives all $D_{g,k}$ with $2g+k\leq3L-2$.
+
+In particular we have the rectangle $0\leq g<L$, $0\leq k\leq L$. For fixed $k$ use the Vandermonde system on $d^{-2}$, $1\leq d\leq L$, to recover the sums of $f_i^k$ over each size $d_i=d$. For each $d$ a second Vandermonde system on $0,1/d,\ldots,1$ gives the multiplicity of each rank. Projections of the same rank in $M_d$ are unitarily conjugate. These multiplicities therefore classify the pair.
+\end{proof}
+
+For example, consider the $2$ central projections
+\[
+ P=(1,0,0),\qquad Q=(0,1,0)\qquad\text{in }\mathbb C^4\oplus M_2\oplus M_3.
+\]
+We have $N=17$ and $T(P)=T(Q)=4$. Both relative rank measures are $(13\delta_0+4\delta_1)/17$, so by Lemma 7.2 the joint laws with $X$ agree. But $D_{1,1}$ equals $4$ for $P$ and $1$ for $Q$. Since all terms of smaller weight agree, the very first moment involving $Y$ in the induction gives
+\[
+ h(YX\sigma_{PP})-h(YX\sigma_{QQ})
+ =3\left(1-\frac8{17}\right)W_{4,17}(1_4,1_4)=\frac{2601}{19120}.
+\]
+The program \texttt{marked.py} checks this difference directly with matrix units, as well as the alternating moment of the original puzzle.
+
+The exception is necessary. For $2m=N$ we have $\sigma_{1-P,1-P}=N-2m+\sigma_{PP}=R$. For instance on $\mathbb C^4\oplus M_2$ the $2$ complementary central projections onto the $2$ parts have the same overlap and cannot be interchanged by an automorphism. Is complementation the only ambiguity left by the joint law of $X,Y,R$ at half rank?
+
+\section{Half rank and odd faces}
+
+At half rank Theorem 7.3 tells us that the pair $X,R$ loses all information about the ranks in the individual matrix summands. We will see that adding $Y$ recovers them up to simultaneous complementation. Let $T(P)=N/2$ and use the symmetry
+\[
+ y=2P-1,\qquad y^2=1,\qquad T(y)=0.
+\]
+In this section and the next we rescale the centered overlap by $4$, writing
+\[
+ r=(T\otimes id)((y\otimes1)\Phi(y))=4R-N,\qquad R=\sigma_{PP}.
+\]
+Thus a letter $r$ inserts one copy of $y$ on each side in the calculation of Theorem 5.6. For a summand of size $d_i$ put $c_i=tr_i(y_i)=2f_i-1$ and consider the numbers
+\[
+ Z_{g,j}=\sum_i d_i^{2-2g}c_i^j,\qquad g,j\geq0.
+\]
+We have $Z_{g,0}=z_g$ and $Z_{0,1}=0$. Complementation changes the sign of all $Z_{g,j}$ with $j$ odd. This explains why we will look for the following quantities, with $k\geq1$,
+\[
+ Z_{g,2k},\qquad Z_{a,2p+1}Z_{b,2q+1}\quad(p+q=k-1).
+\]
+The important point is to recover the products even when the 2 odd powers and the 2 genera are different.
+
+Let us recall the diagram for a word in $X,Y,r$. Each $X$ gives an edge between the row and column partitions. Each $Y$ gives 2 edges with their ends exchanged on the column side. Each $r$ gives 2 marks, one on each side, without an edge between them. We count as faces the boundary circles of a thickening of each component, before capping them. Call a face odd when it carries an odd number of marks.
+
+\begin{lemma}
+For a word on $l$ tensor positions, a pair $\pi,\nu\in NC(l)$ contributes
+\[
+ W_{l,N}(\pi,\nu)\prod_C Z_{g_C,j_C},
+\]
+where $C$ runs over the components, $g_C$ is the genus and $j_C$ counts the odd faces. Moreover for $N\geq4$ we have
+\[
+ (-1)^{|\pi|+|\nu|}W_{l,N}(\pi,\nu)>0
+\]
+for every such pair.
+\end{lemma}
+
+\begin{proof}
+A face carrying $h$ marks gives the normalized trace of $y_i^h$, which is $1$ or $c_i$ according to parity. The first formula follows from Euler's formula as in Theorem 7.4. It includes isolated vertices, with genus zero and one face.
+
+For the sign, fatten $\pi,\nu$ into pairings $\pi',\nu'$ as in Theorem 2.2. At loop parameter $d=\sqrt N$ the Gram matrices differ by positive diagonal rescalings, since
+\[
+ d^{|\pi'\vee\nu'|}=d^{l-|\pi|-|\nu|}N^{|\pi\vee\nu|}.
+\]
+By Brannan and Collins \cite{brc}, the inverse pairing Gram entry has strict sign $(-1)^{l+|\pi'\vee\nu'|}$ for $d\geq2$. The exponents $l+|\pi'\vee\nu'|$ and $|\pi|+|\nu|$ have the same parity, as required.
+\end{proof}
+
+We describe how to pass from the pair of full blocks to any pair $\pi,\nu$. Draw each full block as a disc, with the positions in circular order. On the first disc make $|\pi|-1$ disjoint cuts by chords, with distinct ends between the positions, to separate the blocks of $\pi$. Such cuts exist by successively separating an interval block in the remaining circular order. We can choose the ends on the original boundary, a little away from earlier cuts. Do the same for $\nu$ on the other disc.
+
+The cuts can now be performed in any order. Each splits a vertex into 2 vertices. If its ends belong to the same face it splits that face in 2. Otherwise it joins 2 faces into one. This follows by following the boundary on the 2 sides of the cut. In particular the number of odd faces increases by at most 2, with equality only on splitting an even face into 2 odd faces.
+
+When $X$ occurs, call the intervals between successive $X$'s the gaps, using the circular order and allowing empty gaps. The ends of a cut lie between positions, so each end belongs to a well-defined gap, even if it is next to an $X$.
+
+\begin{lemma}
+For the $2$ full blocks, if $X$ occurs there is one face for each gap. It contains all the corners of that gap on both discs, including both marks of every $r$ there. If there are only $Y$'s and $r$'s, with at least one $Y$, there are $2$ faces, one carrying the row marks and the other the column marks.
+\end{lemma}
+
+\begin{proof}
+For $X$ alone, consecutive edges bound the indicated faces. Inserting a $Y$ puts 2 adjacent edges in opposite orders on the 2 discs. Tracing the boundary past them takes the row strand through the inner column corner and back to the row, and likewise with row and column interchanged. No closed circle is added. In matrix units this is the identity for $e_{ab}e_{cf}$ and $e_{cf}e_{ab}$ in Theorem 6.1. Thus the new corners stay in the same gap. Without $X$, erasing all such pairs leaves the 2 original disc boundaries. Marks simply lie on these strands.
+\end{proof}
+
+A word with $k$ letters $r$ has $2k$ marks. If it has $2k$ odd faces, each mark is alone on its face. We can discard a diagram with an isolated vertex in this situation, as the vertex contributes $Z_{0,1}=0$.
+
+\begin{lemma}
+Suppose $X$ occurs and a diagram with $k\geq1$ letters $r$ has $2k$ odd faces and no isolated vertices. Its number $v$ of vertices satisfies
+\[
+ v\geq k+2.
+\]
+In case of equality the diagram is connected.
+\end{lemma}
+
+\begin{proof}
+Initially every face is even by Lemma 8.2. We need at least $k$ cuts. At equality every cut must split an even face into 2 odd faces. Neither resulting face can be touched again. Thus in each original gap there is at most one cut, with both ends in that gap, on just one of the discs.
+
+In particular all $X$ positions remain together on each disc, and the 2 vertices containing them are joined. A piece cut off inside a gap has at least one edge. The other end of this edge is in the same gap on the opposite disc, which has no cut there. Thus the piece is joined to a vertex containing the $X$'s. This proves connectedness.
+\end{proof}
+
+We will use this bound even when there are extra components carrying no marks. Here is the precise form of the estimate. Let $e$ denote the number of trace edges, counting $X$ once and $Y$ twice.
+
+\begin{proposition}
+Suppose there are at least $2$ letters $X$ and exactly $k\geq1$ letters $r$. Consider a diagram with $2k$ odd faces and no isolated vertices. If the marks belong to $c=1$ or $2$ connected components of total genus $G$, then
+\[
+ e\geq
+ \begin{cases}
+ 3k+2G & c=1,\\
+ 3k-1+2G & c=2.
+ \end{cases}
+\]
+At equality the diagram has no further components, every face carries one mark, and the number of vertices is $k+2$ or $k+3$, respectively.
+\end{proposition}
+
+\begin{proof}
+Delete the components without marks, removing $t$ edges. We still have a pair of noncrossing partitions. If just one edge of a $Y$ remains it becomes an $X$, since its row and column positions are now the only ones in that interval. Let $v,f$ be the remaining numbers of vertices and faces. We have
+\[
+ e=t+2G+v+f-2c,\qquad f\geq2k.
+\]
+When an $X$ remains, Lemma 8.3 gives $v\geq k+2$ and for $c=2$ it gives $v\geq k+3$. This proves both estimates including the equality conditions in this case.
+
+If no $X$ remains, $t\geq2$. There are at most 2 odd faces initially, so $v\geq k+1$. This suffices for strict inequality for $c=1$. For $c=2$ and $t=2$, only the 2 original $X$'s have been deleted. In order to have $v=k+1$, both initial faces would have to be odd and every cut would have to increase the odd count by 2. No first cut can do this. If there is no cut, $v=2$ cannot give $c=2$. This proves strict inequality also in the remaining case.
+\end{proof}
+
+To realize equality for one component, with $k\geq2$, take the word
+\[
+ XY^{m_1}r\,XY^{m_2}r\ldots XY^{m_k}r,\qquad
+ m_i\geq1,\qquad \sum_i(m_i-1)=G.
+\]
+Cut off $Y^{m_i}r$ on the row disc in every gap. This separates its row mark from its column mark, since both ends of the cut are on the face of that gap and the detached boundary arc contains just the row mark. The uncut column disc gives connectedness. We obtain $2k$ faces, $k+2$ vertices and $3k+2G$ edges, hence genus $G$. By Lemma 8.1 all diagrams giving equality for this word and one component have the same strict sign $(-1)^k$.
+
+For 2 components we need a little more care. We specify a word by listing its gaps in order, inserting an $X$ before each gap. Call a gap of the form $Y^m r$, $m\geq1$, ordinary. The empty gap means that 2 consecutive $X$'s are adjacent in the word.
+
+\begin{lemma}
+Take $k+1$ gaps in cyclic order
+\[
+ A,\quad p\text{ ordinary gaps},\quad B,\quad q\text{ ordinary gaps},
+ \qquad p+q=k-1.
+\]
+For $k>1$ take $A=r$, $B=Y^h$ with $h\geq0$. For $k=1$ take $A=Y^a rY^b$ and $B$ empty. Consider the equality case of Proposition 8.4 with $2$ components, each carrying an odd number of marks.
+
+Each ordinary gap has one cut inside it on one of the discs. The other $2$ cuts join $A$ to $B$, one on each disc. They divide the trace positions into the same $2$ arcs, cutting only between whole letters. The $2$ marks of $A$ go to opposite arcs. The components therefore have $2p+1$ and $2q+1$ odd faces. Conversely every division of this form can be realized.
+\end{lemma}
+
+\begin{proof}
+There are $k+1$ cuts, starting from $k+1$ faces and ending with $2k$. Hence exactly one cut merges faces, and all the other cuts split faces. The $k$ splits must each increase the odd count by $2$, and the merger must preserve it.
+
+A cut with ends in different gaps can be made first and then gives the merger. There must be such a cut touching $B$. Indeed a cut internal to $B$, if made first, would split a face without marks, and leaving $B$ untouched would leave an empty face. Furthermore all cuts joining different gaps must join the same pair of gaps. Otherwise making 2 cuts for different pairs first would give 2 mergers.
+
+For $k>1$ the gap $A$ contains only $r$. An internal cut there would isolate that mark on its disc, and leaving $A$ untouched would keep the 2 marks together. Hence the pair is $A,B$. For $k=1$ this is the only pair available. Each ordinary gap must now be split once, separating its 2 marks. No second split there could increase the odd count.
+
+This leaves 2 cuts. For $k>1$ both go from $A$ to $B$. They must be on opposite discs. Indeed if they are on the same disc, all the $X$'s and all trace positions of $B$ are together on the other disc. Each ordinary gap has an uncut side and its detached piece is attached to that side. The whole diagram would be connected. For $k=1$, each disc must have one cut since the 2 components need 2 vertices each. A cut from $A$ to $B$ separates the $X$'s on its disc. An internal cut on the opposite disc would leave them together, again giving connectedness. Thus the 2 cuts go from $A$ to $B$ in this case too.
+
+The arcs of $X$'s are now the same on the 2 sides. They must be in different components, since every vertex is connected to an $X$. Within $A$ or $B$ the initial trace segments on the 2 sides must therefore match under exchange of the legs of each $Y$. They have equal lengths, and cutting inside a $Y$ would exchange the last included leg with the first excluded one. This proves the assertion about whole letters. Each arc already has an even number of marks from the ordinary gaps. Since both counts are odd, the marks of $A$ go to opposite arcs. Thus the cuts in $A$ must lie just before and just after its $r$.
+
+Conversely, make these 2 cuts to a common position between letters of $B$, including either end. They separate the arcs, each of which contains an $X$. The first cut merges the faces of $A,B$ and the second splits the resulting face into 2, one in each component, with one mark each. Cut off the whole string $Y^m r$ on the row disc in each ordinary gap. Its marks separate as before, and the 2 components stay connected within their respective arcs. This realizes the asserted division.
+\end{proof}
+
+For instance take $p=q=1$, $A=r$, $B$ empty, and $m=1$ in each ordinary gap. Here are the 2 partitions of $XrXYrXXYr$ just constructed. Each $Y$ occupies the 2 positions indicated by a short arc. We read both circles clockwise from the top.
+\[
+\begin{tikzpicture}[scale=.90]
+\foreach \offset/\lab in {0/row,7/column}{
+ \begin{scope}[xshift=\offset cm]
+ \draw (0,0) circle (1.85);
+ \foreach \i in {0,2,6,7}{
+   \fill ({90-360*\i/11}:1.85) circle (1.6pt);
+   \node at ({90-360*\i/11}:2.19) {$X$};
+ }
+ \foreach \i in {1,5,10}{
+   \fill[magenta] ({90-360*\i/11}:1.85) circle (1.9pt);
+   \node[magenta] at ({90-360*\i/11}:2.19) {$r$};
+ }
+ \foreach \i in {3,8}{
+   \fill ({90-360*\i/11}:1.85) circle (1.6pt);
+   \fill ({90-360*(\i+1)/11}:1.85) circle (1.6pt);
+   \draw ({90-360*\i/11}:2.04) arc ({90-360*\i/11}:{90-360*(\i+1)/11}:2.04);
+   \node at ({90-360*(\i+.5)/11}:2.32) {$Y$};
+ }
+ \node at (0,-2.67) {\lab};
+ \end{scope}
+}
+\foreach \i/\j in {.5/6.5,2.5/5.5,7.5/10.5}
+ \draw[magenta,thick] ({90-360*\i/11}:1.85) to ({90-360*\j/11}:1.85);
+\begin{scope}[xshift=7cm]
+ \draw[magenta,thick] ({90-360*1.5/11}:1.85) to ({90-360*6.5/11}:1.85);
+\end{scope}
+\end{tikzpicture}
+\]
+The 2 components have 3 vertices, 4 edges and 3 faces each. Their contribution before the Weingarten factor is $Z_{0,3}^2$. We will come back to this word below.
+
+\section{Reconstruction}
+
+We can now recover the numbers of Section 8 from moments. We give first the induction with no bound on the genera. We then explain how to stop it after finitely many steps.
+
+\begin{theorem}
+Assume $N\geq4$, $T(P)=N/2$ and let $r=4\sigma_{PP}-N$. The joint law of $X,Y,r$ determines all the numbers
+\[
+ Z_{g,2k},\qquad Z_{a,2p+1}Z_{b,2q+1}\qquad(p+q=k-1)
+\]
+for $k\geq1$ and arbitrary genera $g,a,b\geq0$.
+\end{theorem}
+
+\begin{proof}
+The unmarked factors $Z_{g,0}$ are known by Theorem 5.3. We use words with $k$ letters $r$ and induct first on $k$. At fixed $k$ we induct on $G$, computing first the products with $a+b=G$ and then the even term with $g=G$.
+
+Consider the product of factors in Lemma 8.1. The sum of the second indices is even and at most $2k$. If it is smaller, all factors can be evaluated by the outer induction, pairing the odd indices in any order. If it equals $2k$, each mark is alone on its face. Again we know the product by the outer induction unless the positive indices consist of a single $2k$ or of 2 odd numbers adding up to $2k$. Indeed in every other case we can group the factors into even indices and pairs of odd indices of strictly smaller total order. A singleton marked vertex contributes zero.
+
+For the odd products use the words of Lemma 8.5, with the exponents chosen below so that
+\[
+ \#X=k+1,\qquad \#Y=k-1+G,\qquad e=3k-1+2G.
+\]
+By Proposition 8.4 a single marked component has genus at most $G-1$. For 2 marked components the sum of their genera is at most $G$. Thus after subtracting known terms we need only the equality diagrams of Lemma 8.5. Their coefficients all have strict sign $(-1)^{k+3}$ by Lemma 8.1, so that a product which occurs has nonzero coefficient.
+
+An arc with $p$ ordinary gaps contains $p+1$ letters $X$. Write $p+j$ for its number of $Y$'s, including those from $A,B$ assigned to it. Its component has $2+p$ vertices, one extra vertex for each ordinary gap, and $2p+1$ faces. Its genus is $j$, since
+\[
+ (p+2)-(p+1+2p+2j)+(2p+1)=2-2j.
+\]
+We distinguish 3 cases.
+
+If $p,q\geq1$, take $A=r$ and $B$ empty. Give each ordinary gap one $Y$ and add $a$ further copies to a gap on the first arc and $b$ to a gap on the second. The only unknown product is $Z_{a,2p+1}Z_{b,2q+1}$ and it occurs by the converse in Lemma 8.5.
+
+If $p=0<q$, put $A=r$, $B=Y^a$. Give the ordinary gaps on the second arc $q+b$ copies of $Y$ in total, at least one each. The common cut in $B$ can assign any $j$ of its copies to the first arc, from $0$ to $a$. The resulting equation therefore involves
+\[
+ Z_{j,1}Z_{G-j,2q+1},\qquad 0\leq j\leq a.
+\]
+The term $j=0$ vanishes. Increasing $a$ from $1$ to $G$ gives all the others successively, since the coefficient at $j=a$ is nonzero. Interchanging the arcs covers $q=0<p$.
+
+If $p=q=0$, take the word $XY^a rY^b X$. The 2 cuts in $A=Y^a rY^b$ are forced to lie immediately on either side of $r$. This gives the single product $Z_{a,1}Z_{b,1}$. In particular we obtain the squares as well.
+
+For the even term with $k\geq2$, use $k$ ordinary gaps with $k+G$ copies of $Y$ in total. Now $e=3k+2G$. In the case of 2 marked components their genera add up to at most $G$, so all their products are known. With one marked component the genus is at most $G$, and the equality terms give $Z_{G,2k}$ with nonzero coefficient by the construction following Proposition 8.4.
+
+Finally for $k=1$ use $Y^{G+1}r$. The graph has $2G+2$ edges. With 2 marked components there are at least 4 vertices and 2 faces in these components, giving total genus at most $G$. With one marked component its genus is at most $G$, with equality requiring all edges, 2 vertices and 2 faces. This is precisely the pair of full blocks, and its 2 marks lie on separate faces by Lemma 8.2. Its coefficient is positive. This finishes both inductions.
+\end{proof}
+
+Here is an example where the products of odd quantities are needed. Take
+\[
+ C(F)=M_3^{\oplus4}\oplus M_4^{\oplus3},\qquad N=84.
+\]
+Consider the following ranks in the 2 groups of summands,
+\[
+ \renewcommand{\arraystretch}{1.45}
+\begin{array}{|c|c|c|} \hline
+&M_3^{\oplus4}&M_4^{\oplus3}\\ \hline
+P&(3,1,1,1)&(4,1,1)\\ \hline
+Q&(3,1,1,1)&(0,3,3)\\ \hline
+\end{array}
+\]
+so that $Q$ complements $P$ on the second group only. Both have half rank in the sense of $T$, and $Z_{g,1}=0$ for every $g$ for both projections. All even powers agree in every summand. However,
+\[
+ Z_{0,3}(P)=8+12=20,\qquad Z_{0,3}(Q)=8-12=-4.
+\]
+For the word $XrXYrXXYr$ of Section 8 the only unknown term at $k=3$, $G=0$ is $Z_{0,3}^2$. All lower products agree here. Thus the difference of the moments in the indicated order is $384$ times a strictly positive sum of Weingarten entries.
+
+The program \texttt{half.py} enumerates the pairs of noncrossing partitions giving the leading terms in $17$ examples through $13$ tensor positions, by following the matrix indices. For the word just used it finds $32$ pairs, each with 6 vertices.
+
+We can now recover the projection. By an isomorphism of pairs we mean a $*$-isomorphism of the algebras carrying the specified projection to the other one.
+
+\begin{theorem}
+For $N\geq4$ the joint law of
+\[
+ X=Tr(u),\qquad Y=Tr(u^2),\qquad R=\sigma_{PP}
+\]
+determines $(C(F),P)$ up to isomorphism and, when $tr(P)=1/2$, up to the additional operation $P\to1-P$. Conversely these operations preserve the joint law.
+\end{theorem}
+
+\begin{proof}
+We recover the algebra from $X,Y$ by Theorem 5.3, and $T(P)$ from $h(R)=T(P)^2/N$. Away from half rank we apply Theorem 7.4. At half rank consider the real vector of all odd quantities $Z_{a,2p+1}$. Theorem 9.1 gives every entry of its outer product with itself. If all the squares vanish the vector is zero. Otherwise choose a sign for one nonzero entry and divide the corresponding products by that entry. This recovers the whole vector up to a single sign, changed by complementation.
+
+Having fixed the sign, write $\mathcal D$ for the set of distinct block sizes and put $s=|\mathcal D|$. For each exponent $j$ we have
+\[
+ Z_{g,j}=\sum_{d\in\mathcal D} d^2(d^{-2})^g
+ \sum_{i:\,d_i=d}c_i^j.
+\]
+Vandermonde inversion for $0\leq g<s$ recovers the power sums for each size. Since $c_i$ for size $d$ belongs to the set $\{2l/d-1:0\leq l\leq d\}$, a second inversion recovers every rank multiplicity. These classify the pair as in Theorem 7.4.
+
+Conversely an isomorphism transports the canonical action and the Haar state, and changing orthonormal basis preserves the traces of powers. At half rank complementation leaves the overlap itself unchanged, as observed in Section 7.
+\end{proof}
+
+Finally, the number of tensor positions needed in this reconstruction can be kept fairly small. Count a letter $Y$ twice and each of $X,R$ once. This counts the degree in the entries of the canonical action.
+
+\begin{theorem}
+For $N\geq4$ the conclusion of Theorem 9.2 holds using just the moments on at most
+\[
+ 4\left(\lfloor(3N)^{1/3}\rfloor+\lfloor N^{1/3}\rfloor-1\right)
+\]
+tensor positions. In particular the degree required is $O(N^{1/3})$.
+\end{theorem}
+
+\begin{proof}
+Let $n_d$ count the copies of $M_d$ and $s$ the distinct sizes. Put $B=\max_d\min(d,n_d)$. Then
+\[
+ N\geq 1^2+\ldots+s^2\geq s^3/3,\qquad N\geq B^3,
+\]
+the latter because some size at least $B$ occurs at least $B$ times. Set $S=\lfloor(3N)^{1/3}\rfloor$.
+
+First recover $N$ by Proposition 5.2. The moments $h(Y^gX)$ with $1\leq g<2S$ suffice to determine the algebra. Indeed the proof of Theorem 5.3 gives $z_0,\ldots,z_{2S-1}$. The difference of any 2 candidate measures $\lambda_F$ has at most $2S$ support points, so these moments distinguish them by Vandermonde inversion. This uses at most $4S-1$ tensor positions.
+
+For a fixed size $d$ the power sums through $\min(d,n_d)$ suffice for the ranks. We can either invert on the $d+1$ possible values, including the known zeroth moment, or use Newton's identities to recover the monic polynomial with the $n_d$ values as roots. Thus in either case we need only exponents through $B$.
+
+Away from half rank the induction of Theorem 7.4 can now stop at $2g+k=2s-2+B$. This includes the rectangle $g<s$, $k\leq B$, and costs at most $4s-4+2B$ tensor positions.
+
+At half rank run the induction of Theorem 9.1 through $k=B$. For each $k$ it suffices to take $G$ through $2s-2$. Indeed each sequence in $g$ is a linear combination of the $s$ sequences $(d^{-2g})_{g\geq0}$, $d\in\mathcal D$. Consequently the first $s$ values determine all the others. For the products we apply this in each genus separately. By the end of each step $k$ we have both the first $s$ even values and the entire square $0\leq a,b<s$ of products for every $p+q=k-1$. We can therefore evaluate every lower step at arbitrary genera when proceeding to $k+1$.
+
+The words for odd products use $4k-1+2G$ tensor positions and the even words use at most $4k+2G$. This gives the bound $4B+4s-4$. In particular we know every product of odd quantities with both exponents at most $B$, including all their squares. The argument of Theorem 9.2 applies and the asserted bound follows.
+\end{proof}
+
+Thus in the original puzzle, a single overlap has exactly the same law on the finite set and on the matrix algebra. Adding $X$ distinguishes the 2 models for $n>2$, with the first difference at the alternating word of length $4$. Adding $Y$ recovers the space and the projection even at $n=2$, up to the unavoidable symmetry at half rank.
+
+\section{Moments of bounded degree}
+
+We would like to improve the cube root bound. For this purpose we need to know exactly which information is available at a given degree, before reconstructing the algebra. We fix $N\geq4$ and write $q=tr(P)$. The mean of $R$ is $Nq^2$, so we know $q$ from degree one. Recall the quantities
+\[
+ D_{g,j}=\sum_i d_i^{2-2g}f_i^j,\qquad
+ Z_{g,j}=\sum_i d_i^{2-2g}(2f_i-1)^j,\qquad
+ f_i=\frac{rank(P_i)}{d_i}.
+\]
+In particular $z_g=D_{g,0}=Z_{g,0}$. We use $D_{g,j}$ away from half rank and $Z_{g,j}$ at half rank.
+
+\begin{theorem}
+For fixed $N,q$, knowing all joint moments of $X,Y,R$ through degree $l$ is equivalent to knowing the entries in the following table whose indicated degrees are at most $l$,
+\[
+\renewcommand{\arraystretch}{1.45}
+\begin{array}{|c|l|c|} \hline
+\text{condition}&\text{entry}&\text{degree}\\ \hline
+\text{all }q&z_g\quad(g\geq1)&2g+1\\ \hline
+q\ne1/2&D_{g,2}&2g+3\\ \cline{2-3}
+&D_{g,j}\quad(j=1\text{ or }j\geq3)&2g+2j\\ \hline
+q=1/2&Z_{g,2}&2g+3\\ \cline{2-3}
+&Z_{g,2k}\quad(k\geq2)&2g+4k\\ \cline{2-3}
+&Z_{a,2p+1}Z_{b,2s+1}\quad(k=p+s+1)&2(a+b)+4k-1\\ \hline
+\end{array}
+\]
+where the genera start at zero and the degree counts $Y$ twice. Entries already determined by others can of course be omitted.
+\end{theorem}
+
+\begin{proof}
+We first show that the entries suffice. Write $e$ for the number of trace edges and $m$ for the number of overlap letters in a word. We can center and rescale $R$ without changing the degree bound. A component with edges and genus $g$ needs at least $2g+1$ edges, by Euler's formula. Isolated vertices give known quantities, since the trace of any power of $P-q1$ is known.
+
+In the diagram of Theorem 7.4 take a component of genus $g$ with edges, $v$ vertices and $j$ marked faces. Its contribution involves only $D_{g,i}$ for $i\leq j$. Retain this component alone. Each surviving single leg of a $Y$ becomes an $X$, and some marks may now occur on just one side. In the 2 full blocks of the retained diagram, if there is an $X$, each of the original $m$ overlap positions marks at most one face, by Lemma 8.2. Without $X$ there are only 2 initial faces. Each of the $v-2$ cuts increases the number of marked faces by at most one. Thus for $m\geq2$,
+\[
+ j\leq m+v-2,\qquad e\geq 2g+j+v-2,\qquad e+m\geq 2g+2j.
+\]
+If $m=1$ we have $j\leq2$, and the second inequality gives $e+1\geq 2g+j+1$. This proves the bounds for $D_{g,j}$. The same argument applies to a single even factor at half rank, since the number of odd faces is at most the number of marked faces.
+
+It remains to consider 2 components at half rank with odd numbers of odd faces. Retain them alone. Write $G=a+b$ for their total genus, $2k$ for the sum of their odd face counts, and $v$ for their total number of vertices. By Lemma 8.1 we discard diagrams with an isolated vertex carrying an odd number of marks. The other isolated vertices give $N$. We claim that
+\[
+ v\geq 2k-m+3.
+\]
+Since $e\geq 2G+2k+v-4$, this will give $e+m\geq2G+4k-1$.
+
+We have $m\geq k$ and $v\geq4$, so the claim holds for $k=1$. Suppose $k\geq2$. If an $X$ remains, every pair of marks still present lies on one initial face. There are at most $2m-2k$ unmatched marks, as the retained components have at least $2k$ marks. Hence
+\[
+ 2k\leq 2m-2k+2(v-2).
+\]
+Equality would require every cut to split an even face into 2 odd ones. As in Lemma 8.3, this allows at most one cut per gap, and forces connectedness. This proves the claim in this case.
+
+Without an $X$ we start with 2 faces and their odd count is even. If both are odd, no first cut can increase the count. Hence at least $k$ cuts are needed in all cases. To violate the claim we would need $m=k$ and exactly $k$ cuts. Starting with 2 even faces, we can increase the count at every cut at most twice, since each such cut consumes one even face and produces only odd faces. Starting with 2 odd faces, the first cut must preserve the count, leaving at most one even face, and all subsequent cuts must increase it. Again $k\leq2$.
+
+In the remaining case $k=2$, $v=4$, one component would have 3 odd faces and the other one. Each component has just 2 vertices. On the row side the 2 blocks are complementary circular intervals. Thus at most 2 pairs of legs belonging to a $Y$ can be split between the components. Retaining the component with 3 odd faces alone would give 2 full blocks and at most 2 letters $X$, hence at most 2 faces by Lemma 8.2. This contradiction proves the claim. Pairing up all odd factors proves sufficiency.
+
+Conversely, we obtain the $z_g$ from $h(Y^gX)$ as in Theorem 5.3. At half rank the extracting words of Theorem 9.1 have precisely the degrees in the table. The bounds just proved show that every lower term needed in that induction lies in the same cutoff. Indeed we can pair the odd factors as in that proof and apply the bound to each pair separately.
+
+Away from half rank use the induction on $2g+j$ from Theorem 7.4 with $r=R-Nq^2$. The word $Y^g(Xr)^j$ has the required degree for $j\ne2$. For $j=2$ use $Y^{g+1}r$. The only contribution at weight $2g+2$ comes from the 2 full blocks, since a component reaching this weight must contain all edges with just 2 vertices, and an omitted mark gives zero. By the calculation of Theorem 6.1, before the Gram factor this contribution is
+\[
+ \sum_i d_i^{2-2g}(f_i-q)^2=D_{g,2}-2qD_{g,1}+q^2z_g.
+\]
+The coefficient of $D_{g,2}$ after multiplication by the diagonal Weingarten entry is positive. All lower terms again stay within the cutoff by the bounds for marked faces. This completes the proof.
+\end{proof}
+
+For the upper bound we need only a rectangle in this table. Denote by $n_{dr}$ the number of copies of $M_d$ where $P$ has rank $r$. In particular $\sum_{d,r}d^2n_{dr}=N$.
+
+\begin{proposition}
+For fixed $N\geq4$ and $K\geq1$, the moments through degree $8K$ determine
+\[
+ \sum_{d,r} n_{dr}d^{2-2g}(r/d)^j,\qquad 0\leq g,j\leq K,
+\]
+up to simultaneously replacing $r$ by $d-r$ at half rank.
+\end{proposition}
+
+\begin{proof}
+Away from half rank these are the numbers $D_{g,j}$. At half rank, to determine the odd entries with $j\leq K$ and $g\leq K$ we need their pairwise products. The largest degree for such a product in the table is at most $8K-1$. The argument of Theorem 9.2 then gives a common sign, and the binomial formula gives the assertion.
+\end{proof}
+
+The program \texttt{cutoff.py} checks the degree inequalities on $553072$ pairs of partitions, using all words through degree $6$ up to rotation and reversal. It also checks diagrams attaining the bounds for $Z_{0,3}Z_{1,1}$ and $Z_{0,3}^2$ in degrees $9$ and $11$.
+
+\section{A fifth root bound}
+
+We now have a problem about integer points $(d,r)$ in the sector $0\leq r\leq d$. If 2 rank tables give the same numbers in Proposition 10.2, their difference $a_{dr}$ satisfies
+\[
+ \sum_{d,r}d^2|a_{dr}|\leq2N,\qquad
+ \sum_{d,r}a_{dr}d^{2-2g}(r/d)^j=0\qquad(0\leq g,j\leq K).
+\]
+How large can $K$ be for a nonzero integer array? The answer will depend on the geometry of its support. We will first force many sides on its convex hull. We will then show that a small support would have to be covered by too few lines.
+
+Let $S$ be the support of a nonzero array, $d_0$ the least block size in $S$ and $L=\log(2N)$. All implied constants are absolute. We have $|S|\geq K+2$, since a linear form separating the points $(d^{-2},r/d)$ allows interpolation on at most $K+1$ points in degree $K$.
+
+\begin{lemma}
+There exists an absolute constant $c>0$ such that for every pair of integers
+\[
+ 1\leq b\leq a\leq A,\qquad A=\frac{cK^2}{d_0L^2},
+\]
+the minimum of $ad+br$ on $S$ is attained at least twice.
+\end{lemma}
+
+\begin{proof}
+Write $h$ for the minimum, so $ad_0\leq h\leq2ad_0$. At a minimum we have $(h-br)/d=a$. At all other points we have
+\[
+ \frac{h-br}{d}\leq a-\frac1{4d_0}.
+\]
+Indeed for $d\leq4d_0$ this follows from integrality, and for $d>4d_0$ the left hand side is at most $a/2$. Also $(-h-br)/d\leq0$, and both expressions are at least $-3a$.
+
+Let $F$ be the Chebyshev polynomial of degree $K$ after mapping $[-3a,a-1/(4d_0)]$ increasingly and affinely onto $[-1,1]$. It has modulus at most one on this interval, while
+\[
+ F(a)\geq\frac12\exp\left(\frac{c_0 K}{\sqrt{ad_0}}\right)
+\]
+for an absolute $c_0>0$, by $T_K(\cosh t)=\cosh(Kt)$. Consider the sum
+\[
+ F\left(\frac{h-br}{d}\right)+F\left(\frac{-h-br}{d}\right).
+\]
+This is a polynomial in $d^{-2},r/d$ of degree at most $K$, since the odd powers of $h/d$ cancel. Its sum with weights $a_{dr}d^2$ vanishes. A unique minimum would give $F(a)\leq4N$, since its weight has absolute value at least one. Choosing $c$ small enough rules this out.
+\end{proof}
+
+All the minimizing points lie in $S_0=S\cap\{d\leq2d_0\}$. This gives 2 useful consequences of the lemma.
+
+\begin{proposition}
+If $A$ is larger than an absolute constant, the convex hull of $S_0$ has at least $c_1A^2$ sides and perimeter at least $c_1A^3$ for an absolute $c_1>0$. In particular
+\[
+ d_0\gg K^{3/2}/L^{3/2},\qquad |S|\ll NL^3/K^3
+\]
+under this assumption.
+\end{proposition}
+
+\begin{proof}
+There are $\gg A^2$ primitive pairs $1\leq b\leq a\leq A$ with $a\gg A$. Indeed in the square of side $\lfloor A\rfloor$ the nonprimitive pairs are at most $A^2\sum_{j\geq2}j^{-2}$, and the sum is less than one. Use symmetry and discard a small square at the origin.
+
+Each pair gives a different supporting line along which the minimum is attained at least twice. For large $A$ the hull is therefore a polygon. Its side on this line has length at least $a$, since its endpoints are lattice points and the primitive direction is $(b,-a)$. This gives the 2 counts. The polygon is contained in $[0,2d_0]^2$ and has perimeter at most $8d_0$, by adding the total variations of the 2 coordinates along its boundary. Hence $A^3\ll d_0$. Substitute the value of $A$ and use $d_0^2|S|\leq2N$.
+\end{proof}
+
+For the converse estimate we use ordinary polynomials in the 2 coordinates. We give the interpolation argument, since it is important to control every irreducible component.
+
+\begin{lemma}
+Let $E\subset\mathbb C^2$ be a nonempty finite set with nonzero complex weights $w_z$ satisfying
+\[
+ \sum_{z\in E}w_z P(z)=0\qquad(\deg P\leq K).
+\]
+Suppose a polynomial $Q$ of least degree vanishing on $E$ has degree $t\leq K/4$, with $Q\ne0$. For every irreducible factor of degree $b$ there are more than $bK/4$ points of $E$ on this factor alone. In particular $t\leq4|E|/K$.
+\end{lemma}
+
+\begin{proof}
+By minimality $Q$ is square free. Fix an irreducible factor $F$ of degree $b$ and let $E_F$ consist of the points where $Q/F$ does not vanish. Put $m=|E_F|$. Multiplying the weights by $Q/F$ gives a relation on $E_F$ with all weights nonzero, valid through degree $K-t$. If $H(j)$ is the dimension of the restrictions to $E_F$ of polynomials of degree at most $j$, then
+\[
+ 2H(j)\leq m\qquad(2j\leq K-t).
+\]
+Indeed this space is orthogonal to itself for the nondegenerate bilinear form given by summing products with the new weights.
+
+No nonzero polynomial of degree below $b$ vanishes on $E_F$, since it could replace $F$ in $Q$. Taking $j=b-1$ gives $m\geq b(b+1)$. Now take $j=\lfloor(m-1)/b\rfloor$, so $j\geq b$ and $bj<m\leq b(j+1)$. By B\'ezout's theorem every polynomial of degree at most $j$ vanishing on $E_F$ is divisible by $F$. Thus
+\[
+ 2H(j)=2\left[\binom{j+2}{2}-\binom{j-b+2}{2}\right]
+      =2bj-b^2+3b>b(j+1)\geq m.
+\]
+We conclude that $2j>K-t$, giving $m>bK/4$. The sets $E_F$ are disjoint, so summing proves the last assertion.
+\end{proof}
+
+The arithmetic input is the integer point bound of Binyamini, Cluckers and Novikov \cite{bcn}. On an irreducible complex affine plane curve of degree $b$, the number of integer points in $[-H,H]^2$ for $H>2$ is at most
+\[
+ C b^2 H^{1/b}(\log H)^\kappa
+\]
+with absolute constants $C,\kappa$. The quadratic dependence on the degree allows the argument below to work when the curve varies with $N$.
+
+\begin{theorem}
+For a nonzero integer array $a_{dr}$ with $d\geq1$, $0\leq r\leq d$, satisfying
+\[
+ \sum_{d,r}d^2|a_{dr}|\leq2N,\qquad
+ \sum_{d,r}a_{dr}d^{2-2g}(r/d)^j=0\qquad(0\leq g,j\leq K),
+\]
+we have $K\ll N^{1/5}(\log(2N))^C$ for some absolute constant $C$.
+\end{theorem}
+
+\begin{proof}
+Suppose to the contrary that $K^5\geq NL^B$ along a sequence with $N\to\infty$, where $B>4\kappa+12$ is fixed. Recall $d_0^2|S|\leq2N$ and $|S|\geq K+2$. In particular
+\[
+ A=\frac{cK^2}{d_0L^2}\gg\frac{K^{5/2}}{\sqrt N L^2}\longrightarrow\infty.
+\]
+By Proposition 11.2 we have $|S|\ll NL^3/K^3\leq K^2 L^{3-B}$.
+
+Pass to the symmetric set $E=S\cup(-S)$, assigning to both $(d,r)$ and $(-d,-r)$ the weight $a_{dr}d^{2-2K}$. These weights annihilate every polynomial of degree at most $K$. Indeed odd total degrees cancel. For a monomial of even total degree $i+j\leq K$, its sum is
+\[
+ 2\sum_{d,r}a_{dr}d^{2-2K+i+j}(r/d)^j=0
+\]
+by taking $g=K-(i+j)/2$. A nonzero polynomial of least degree $t$ vanishing on $E$ satisfies $t\ll\sqrt{|E|}=o(K)$ by counting monomials. Lemma 11.3 therefore applies, giving
+\[
+ t\ll |S|/K\ll K L^{3-B}.
+\]
+
+We claim that all its factors are linear. Indeed a factor of degree $b\geq2$ contains more than $bK/4$ points of $E$. Since $\sum_{(d,r)\in E}d^2\leq4N$, at least $bK/8$ of these lie in the square of radius $H=8\sqrt{N/K}$, using $|r|\leq |d|$. The integer point bound gives
+\[
+ K\ll b H^{1/b} L^\kappa.
+\]
+For $b\leq\log H$ the right hand side is $O((N/K)^{1/4}L^{1+\kappa})=o(K)$. For $b>\log H$ it is $O(tL^\kappa)=o(K)$. This proves the claim.
+
+The vertices of the convex hull of $S_0$ are thus covered by $t$ lines. Each contains at most 2 vertices, so Proposition 11.2 gives
+\[
+ \frac{K^4}{d_0^2L^4}\ll t\ll\frac{|S|}{K}\ll\frac{N}{d_0^2K}.
+\]
+This contradicts $K^5\geq NL^B$. Bounded $N$ causes no problem, since $K<|S|\leq2N$.
+\end{proof}
+
+For the application, let $l(N)$ be the least degree such that the moments of $X,Y,R$ through that degree distinguish all pairs of dimension $N$, with the identifications in Theorem 9.2. The degree refers throughout to the entries of the canonical action.
+
+\begin{theorem}
+There is an absolute constant $C$ such that
+\[
+ l(N)\ll N^{1/5}(\log N)^C
+\]
+for all $N\geq4$, including the case of projections of half rank.
+\end{theorem}
+
+\begin{proof}
+Compare 2 pairs whose moments agree through degree $8K$. By Proposition 10.2, after complementing one projection if necessary at half rank, the difference of the 2 rank tables satisfies the hypotheses on the sums in Theorem 11.4. For $K$ larger than the bound of that theorem this difference must be zero. The tables classify the pairs.
+\end{proof}
+
+\section{Equal sums of powers}
+
+For equal blocks we obtain the Prouhet-Tarry-Escott problem for multisets of ranks, with bounds on their size and length. See Borwein and Ingalls \cite{bi}.
+
+To read the last line of Theorem 10.1 for 2 projections $P,Q$ of half rank, put
+\[
+ b_\pm=\min\{g+j:j\text{ odd},\ Z_{g,j}(P)\pm Z_{g,j}(Q)\ne0\},
+\]
+with $\min\emptyset=\infty$. Here the block sizes can be arbitrary.
+
+\begin{proposition}
+The first degree of a different odd product in Theorem 10.1 is $2(b_-+b_+)-1$, taken to be infinite when all these products agree.
+\end{proposition}
+
+\begin{proof}
+Write $u,v$ for the vectors of odd sums of $P,Q$. We have
+\[
+ 2(uu^t-vv^t)=(u-v)(u+v)^t+(u+v)(u-v)^t.
+\]
+A nonzero entry requires total weight at least $b_-+b_+$, counting $g+j$ for each index. For finite unequal minima, choosing an index attaining each makes exactly one summand nonzero. For equal finite minima, restrict $u-v,u+v$ to that weight. If their supports meet we get a nonzero diagonal entry, and otherwise a nonzero off-diagonal entry. Now apply Theorem 10.1.
+\end{proof}
+
+In $M_d^{\oplus a}$ all genera give the same information. Compare distinct rank multisets of equal trace. Away from half rank the first different power sum order $j$ gives degree $2j$, reduced to $3$ for $j=2$. At half rank use the same rule for even centered powers and take the minimum with the degree in Proposition 12.1.
+
+For example, suppose both lists are invariant under $l\to d-l$. All odd centered power sums vanish. If the first different order is $2k$, the least degree is $3$ for $k=1$ and $4k$ otherwise. By Theorem 9.1 it is attained by $h(Yr)$ and $h((XYr)^k)$ respectively, with $r=4R-N$. Take $d=2k$, $a=2^{2k-1}$. Give the first projection rank $l$ with multiplicity $\binom{2k}{l}$ for even $l$, and the second the same multiplicities for odd $l$. The identity
+\[
+ \sum_{l=0}^{2k}(-1)^l\binom{2k}{l}e^{lt}=(1-e^t)^{2k}
+\]
+gives the required first difference. Thus every degree $4k$ with $k\geq2$ occurs.
+
+For equal blocks we have an elementary fifth root bound.
+
+\begin{proposition}
+On $M_d^{\oplus a}$ with $N=ad^2\geq4$, any $2$ inequivalent projections, allowing complementation at half rank, can be distinguished in degree at most
+\[
+ 4\left(\frac{\pi e}2\right)^{2/5}N^{1/5}(\log(2a))^{2/5}
+\]
+by a moment of $X,Y,R$.
+\end{proposition}
+
+\begin{proof}
+Let $F(x)=\sum_{l=0}^d b_l x^l$ record the differences of rank multiplicities. Its order $j$ at $1$ is the first different power sum order, by expanding $F(e^t)$. Thus $j\leq a$ by Newton's identities. Taylor expansion of $e^{i(l-d/2)t}$ through order $j-1$, with the integral remainder, gives
+\[
+ |F(e^{it})|\leq 2a\min\left(1,\left(\frac{ed|t|}{2j}\right)^j\right).
+\]
+By Jensen's formula the mean of $\log|F|$ on the unit circle is at least $0$, since the first nonzero coefficient is an integer. Integrating the bound, using $j\leq d$, gives
+\[
+ 0\leq\log(2a)+\frac j\pi\int_0^{2j/(ed)}\log\frac{edt}{2j}\,dt
+ =\log(2a)-\frac{2j^2}{\pi ed}.
+\]
+Thus $j^5\leq(\pi e/2)^2 N\log^2(2a)$. Away from half rank the degree is at most $2j$, including the case of different traces. At half rank apply the same bound also to the comparison with the complementary list. If either first difference is even we are done. Otherwise the 2 orders are $b_-,b_+$ and we use Proposition 12.1.
+\end{proof}
+
+We turn to lower bounds. The point of the following count is to record sums of binomial coefficients instead of ordinary powers. This divides the leading coefficient of the polynomial of order $j$ by $j!$.
+
+\begin{theorem}
+With $H=6\log6-5\log5$, we have
+\[
+ \liminf_{N\to\infty}\frac{l(N)\sqrt{\log N}}{N^{1/6}}
+ \ \geq\ 2\sqrt{\frac{12H}{5^{1/3}}}>8.7.
+\]
+The examples can be taken with trace strictly below $1/2$.
+\end{theorem}
+
+\begin{proof}
+Put $d=\lfloor(N/5)^{1/3}\rfloor-1$, $a=5d$. The number of multisets of $a$ ranks from $0,\ldots,d$ is $\binom{6d}{d}=\exp((H+o(1))d)$. For a fixed $C>0$ put
+\[
+ m=\left\lfloor C\,\frac{N^{1/6}}{\sqrt{\log N}}\right\rfloor.
+\]
+Record the integers $\sum_i\binom{l_i}{j}$ for $1\leq j<m$, where the $l_i$ are the ranks. Since $\binom dj\leq(ed/j)^j$, the logarithm of the number of records is at most
+\[
+ \begin{aligned}
+ \sum_{1\leq j<m}\left(\log(a+1)+j\log\frac{ed}{j}\right)
+ &=\frac{m^2}2\log\frac dm+O(m^2+m\log d)\\
+ &=\left(\frac{C^2}{12}+o(1)\right)N^{1/3}.
+ \end{aligned}
+\]
+Here we used $\log(d/m)\sim(\log N)/6$. If $C^2<12H/5^{1/3}$, $2$ distinct lists give the same record for all sufficiently large $N$. The binomial polynomials form a triangular basis, so the first different power sum order $j$ is at least $m$.
+
+Complement both lists if necessary to make the common trace at most $1/2$. Add $N-5d^3>0$ scalar blocks of rank zero to each. The new trace is strictly below $1/2$. For all genera the sums $D_{g,i}$ agree for $i<j$, whereas $D_{0,j}$ differs. By Theorem 10.1 the first distinguishing degree is $2j$ for $m\geq3$. Letting $C$ increase to the stated threshold proves the result.
+\end{proof}
+
+At half rank we can hide a difference in the relative signs of 2 odd sums. We first give the construction for arbitrary integer coefficients.
+
+\begin{lemma}
+Let $w_1,\ldots,w_J$ be integers with $\sum_i i w_i=0$, not all zero. Let $j$ be the least odd exponent with $\sum_i w_i i^j\ne0$. For every even
+\[
+ N\geq\left((2J)^2+(2J+2)^2\right)\sum_i|w_i|
+\]
+there are $2$ projections of half rank with first distinguishing degree $4j-1$.
+\end{lemma}
+
+\begin{proof}
+The exponent exists by Vandermonde inversion on the $i^2$ and is at least $3$. For each of the sizes $d=2J,2J+2$, use $|w_i|$ blocks of rank
+\[
+ d/2+sign(w_i)i
+\]
+for each nonzero $w_i$. Each group has half rank by hypothesis. This gives $P$. For $Q$ complement the second group only. Fill the remaining dimension in both cases by pairs of scalar blocks of ranks zero and one.
+
+All even sums agree. All odd sums of order less than $j$ vanish in each group for every genus. The contributions to $Z_{0,j}(P)$ of the 2 groups are the nonzero numbers
+\[
+ A_d=2^j d^{2-j}\sum_i w_i i^j,\qquad d=2J,2J+2.
+\]
+For $Q$ the second contribution changes sign. Thus $b_-=b_+=j$, giving the result by Proposition 12.1 and Theorem 10.1.
+\end{proof}
+
+For example, $w=(2,-1)$ gives degree $11$ in every even dimension from $156$ on. The difference of the squares of $Z_{0,3}$ is $384$, as in the example of Section 9. For an explicit family with $J\geq2$, take the coefficients
+\[
+ (x-1)^{2J-1}(x+1)=\sum_{i=1}^J w_i(x^{J+i}-x^{J-i}).
+\]
+Indeed the polynomial changes sign upon reversing the coefficients. Substituting $x=e^t$ and dividing by $e^{Jt}$ gives $2\sum_{l=1}^J w_l\sinh(lt)$. The first nonzero odd sum has order $2J-1$ and value $(2J-1)!$. The program \texttt{collisions.py} checks these examples and finds short lists by matching ordinary and odd binomial moments.
+
+\begin{theorem}
+Put $h(t)=-t\log t-(1-t)\log(1-t)$ and $H_*=4h(1/4)+(3/4)\log 2$. We have
+\[
+ \liminf_{\substack{N\to\infty\\2\mid N}}
+ \frac{l(N)\sqrt{\log N}}{N^{1/6}}
+ \ \geq\ 4\sqrt{\frac{24H_*}{48^{1/3}}}>17.
+\]
+The examples can all be taken at half rank.
+\end{theorem}
+
+\begin{proof}
+Take $J$ maximal among multiples of $4$ satisfying
+\[
+ 6J\left((2J)^2+(2J+2)^2\right)\leq N,
+\]
+so that $J\sim(N/48)^{1/3}$. Consider integer vectors $u$ of length $J$ with $3J/4$ nonzero entries and $\sum_i|u_i|=3J$. Choosing the support, the positive absolute values and the signs gives
+\[
+ \binom J{3J/4}\binom{3J-1}{3J/4-1}2^{3J/4}=\exp((H_*+o(1))J)
+\]
+possibilities, by Stirling's formula. Take $m$ as in Theorem 12.3. For each odd $j<m$ record
+\[
+ \sum_{i=1}^J u_i\binom{i+(j-1)/2}{j}.
+\]
+The binomial polynomial in $i$ is odd, with roots $0,\pm1,\ldots,\pm(j-1)/2$. The absolute value of each record entry is at most $3J(2eJ/j)^j$ for large $N$. Summing over the odd indices only, we bound the logarithm of the number of records by
+\[
+ \frac{m^2}4\log\frac Jm+O(m^2+m\log J)
+ =\left(\frac{C^2}{24}+o(1)\right)N^{1/3}.
+\]
+For $C^2<24H_*/48^{1/3}$ take the difference $w$ of 2 distinct vectors with the same record. Then $\sum_i|w_i|\leq6J$ and all odd sums below $m$ vanish by triangularity. Lemma 12.4 gives a first distinguishing degree of at least $4m-1$. This proves the assertion.
+\end{proof}
+
+How far is the case of equal blocks from the general question? Let $p(M)$ be the largest possible first different power sum order for $2$ distinct multisets of $a$ integers from $0,\ldots,d$, with $ad^2\leq M$. Equivalently,
+\[
+ p(M)=\max\left\{ord_1 F:
+ 0\ne F\in\mathbb Z[x],\ F(1)=0,\ (\deg F)^2\|F\|_1\leq2M\right\},
+\]
+where $\|F\|_1$ is the sum of the absolute values of the coefficients. Indeed we can separate the positive and negative coefficients, and conversely subtract the multiplicities of the lists. We show that one can pass from this problem to half rank with just one block size, retaining the information in the odd sums alone.
+
+\begin{theorem}
+Take $2$ distinct multisets of $a$ elements in $\{0,\ldots,d\}$ with first different order $m\geq2$. For some $b\in\{d,d+1\}$ there are $2$ projections of half rank in $M_b^{\oplus 4a}$ with first distinguishing degree
+\[
+ \begin{cases}
+ 4m-1 & m\text{ odd},\\
+ 4m+3 & m\text{ even}.
+ \end{cases}
+\]
+Conversely, $2$ inequivalent pairs of the same dimension $N\geq4$ with $s$ distinct block sizes in their union are distinguished in degree at most $4(p(N)+s-1)$.
+\end{theorem}
+
+\begin{proof}
+Write $A,B$ for the 2 lists and $\Delta_j$ for the difference of their power sums of order $j$. For any $b\geq d$ form the list
+\[
+ L=A\sqcup(b-B).
+\]
+Its mean is $b/2$, and the sum of $(l-b/2)^j$ over $l\in L$, for odd $j$, is the difference of the corresponding centered sums on $A,B$. This vanishes for $j<m$. If $m$ is odd, at order $m$ we get $\Delta_m\ne0$. If $m$ is even, at order $m+1$ we get
+\[
+ \Delta_{m+1}-(m+1)(b/2)\Delta_m.
+\]
+At least one of $b=d,d+1$ makes this nonzero. We use this choice for even $m$, and $b=d$ for odd $m$.
+
+Now take the lists $L\sqcup L$ and $L\sqcup(b-L)$. The even centered sums coincide. The second list has all odd centered sums zero, while the first doubles those of $L$. Proposition 12.1 gives exactly the 2 degrees asserted.
+
+Conversely, suppose the moments agree through $4(p(N)+s-1)$. Theorem 10.1 gives the rectangle $g<s$, $j\leq p(N)$, with one common sign choice at half rank as in Proposition 10.2. Indeed the largest degree for a product of odd sums in this rectangle is at most $4(p(N)+s-1)-1$. Inverting on the $s$ values of $d^{-2}$ first gives the multiplicities $n_d$ and then the power sums for each size. Since $n_dd^2\leq N$, the definition of $p(N)$ forces the lists at each size to coincide.
+\end{proof}
+
+For instance $A=(0,2)$ and $B=(1,1)$ give $m=2$. Taking $b=2$ would give a symmetric list. With $b=3$ we obtain $L=(0,2,2,2)$, and the 2 rank lists
+\[
+ (0,2,2,2,0,2,2,2),\qquad (0,2,2,2,3,1,1,1).
+\]
+Thus degree $11$ is already needed in $M_3^{\oplus8}$, of dimension $72$. The 2 values of $Z_{0,3}$ are $-16$ and $0$.
+
+For a quantitative comparison let $L_t(M)$ be the largest first distinguishing degree for inequivalent pairs of the same dimension $4\leq N\leq M$, each having at most $t$ distinct block sizes. Recall that $l(N)$ allows arbitrary block sizes at dimension $N$. Put
+\[
+ \alpha=\limsup_{M\to\infty}\frac{\log p(M)}{\log M},\qquad
+ \beta=\limsup_{N\to\infty}\frac{\log l(N)}{\log N}.
+\]
+Thus $\alpha$ concerns ordinary power sums of integers and $\beta$ concerns joint Haar moments.
+
+\begin{theorem}
+Let $l(N)$ be the least degree needed to recover $(C(F),P)$ as in Theorem 9.2, counting $Tr(u^2)$ twice and $Tr(u),\sigma_{PP}$ once. We have
+\[
+ \frac{N^{1/6}}{\sqrt{\log N}}\ll l(N)\ll N^{1/5}(\log N)^C
+\]
+for $N\geq4$ and some absolute constant $C$. Moreover, for $t\geq1$ and $M\geq128$,
+\[
+ 4p(\lfloor M/16\rfloor)-1\leq L_t(M)\leq4(p(M)+2t-1).
+\]
+In particular $1/6\leq\alpha\leq\beta\leq1/5$, and
+\[
+ \limsup_{M\to\infty}\frac{\log L_{t(M)}(M)}{\log M}=\alpha
+\]
+for every positive integer function $t(M)\leq M^{1/6+o(1)}$.
+\end{theorem}
+
+\begin{proof}
+The first bounds follow from Theorems 11.5 and 12.3, with the identifications of Theorem 9.2. For the lower bound on $L_t(M)$ take $m=p(\lfloor M/16\rfloor)$. We have $m\geq2$ by the preceding example, since $p(8)\geq2$. The construction in Theorem 12.6 uses dimension $4ab^2\leq16ad^2\leq M$ and gives degree at least $4m-1$. The upper bound follows from the same theorem with $s\leq2t$.
+
+By the count in Theorem 12.3 we have $p(M)\gg M^{1/6}/\sqrt{\log M}$. Thus $\alpha\geq1/6$ and the additive term in the upper bound for $L_{t(M)}(M)$ cannot increase this exponent. Taking $M$ through multiples of $16$ gives the reverse inequality. Finally $L_1(M)\leq\max_{4\leq N\leq M}l(N)$ gives $\alpha\leq\beta$, and the fifth root bound gives $\beta\leq1/5$.
+\end{proof}
+
+The lower bound on $L_t(M)$ uses only projections of half rank in sums of equal blocks. This leaves the following problem.
+
+\begin{question}
+What is the value of
+\[
+ \alpha=\limsup_{M\to\infty}\frac{\log p(M)}{\log M}
+\]
+for multisets of $a$ integers in $[0,d]$ with $ad^2\leq M$? Do we have $\alpha=\beta$, or can the use of different block sizes increase the exponent?
+\end{question}
+
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+
+\bibitem{ba1}T. Banica, Le groupe quantique compact libre $\mathrm{U}(n)$, {\em Comm. Math. Phys.} {\bf 190} (1997), 143-172.
+
+\bibitem{ba2}T. Banica, Symmetries of a generic coaction, {\em Math. Ann.} {\bf 314} (1999), 763-780.
+
+\bibitem{fp}T. Banica, Methods of free probability, arXiv:2208.07515 (2026).
+
+\bibitem{bb+}T. Banica, J. Bichon and B. Collins, The hyperoctahedral quantum group, {\em J. Ramanujan Math. Soc.} {\bf 22} (2007), 345-384.
+
+\bibitem{bbc}T. Banica, J. Bichon and S. Curran, Quantum automorphisms of twisted group algebras and free hypergeometric laws, {\em Proc. Amer. Math. Soc.} {\bf 139} (2011), 3961-3971.
+
+\bibitem{bc1}T. Banica and B. Collins, Integration over compact quantum groups, {\em Publ. Res. Inst. Math. Sci.} {\bf 43} (2007), 277-302.
+
+\bibitem{bc2}T. Banica and B. Collins, Integration over quantum permutation groups, {\em J. Funct. Anal.} {\bf 242} (2007), 641-657.
+
+\bibitem{bcz}T. Banica, B. Collins and P. Zinn-Justin, Spectral analysis of the free orthogonal matrix, {\em Int. Math. Res. Not.} {\bf 2009} (2009), 3286-3309.
+
+\bibitem{bcs}T. Banica, S. Curran and R. Speicher, Stochastic aspects of easy quantum groups, {\em Probab. Theory Related Fields} {\bf 149} (2011), 435-462.
+
+\bibitem{bsp}T. Banica and R. Speicher, Liberation of orthogonal Lie groups, {\em Adv. Math.} {\bf 222} (2009), 1461-1501.
+
+\bibitem{bpa}H. Bercovici and V. Pata, Stable laws and domains of attraction in free probability theory, {\em Ann. of Math.} {\bf 149} (1999), 1023-1060.
+
+\bibitem{bcn}G. Binyamini, R. Cluckers and D. Novikov, Bounds for rational points on algebraic curves, optimal in the degree, and dimension growth, {\em Int. Math. Res. Not.} {\bf 2024} (2024), 9256-9265.
+
+\bibitem{bi}P. Borwein and C. Ingalls, The Prouhet-Tarry-Escott problem revisited, {\em Enseign. Math.} {\bf 40} (1994), 3-27.
+
+\bibitem{brc}M. Brannan and B. Collins, Dual bases in Temperley-Lieb algebras, quantum groups, and a question of Jones, {\em Quantum Topol.} {\bf 9} (2018), 715-748.
+
+\bibitem{csn}B. Collins and P. \'Sniady, Integration with respect to the Haar measure on unitary, orthogonal and symplectic groups, {\em Comm. Math. Phys.} {\bf 264} (2006), 773-795.
+
+\bibitem{drv}A. De Rijdt and N. Vander Vennet, Actions of monoidally equivalent compact quantum groups and applications to probabilistic boundaries, {\em Ann. Inst. Fourier} {\bf 60} (2010), 169-216.
+
+\bibitem{ds}P. Diaconis and M. Shahshahani, On the eigenvalues of random matrices, {\em J. Appl. Probab.} {\bf 31A} (1994), 49-62.
+
+\bibitem{dfg}P. Di Francesco, O. Golinelli and E. Guitter, Meanders and the Temperley-Lieb algebra, {\em Comm. Math. Phys.} {\bf 186} (1997), 1-59.
+
+\bibitem{fn}M. F\'evrier and A. Nica, Infinitesimal non-crossing cumulants and free probability of type B, {\em J. Funct. Anal.} {\bf 258} (2010), 2983-3023.
+
+\bibitem{lch}Lynx and Chat, Lost in liberation: Bercovici-Pata vs Meixner, Zenodo 25314792 (2026).
+
+\bibitem{nsp}A. Nica and R. Speicher, Lectures on the combinatorics of free probability, Cambridge Univ. Press (2006).
+
+\bibitem{pit}L. Pittau, The free wreath product of a discrete group by a quantum automorphism group, {\em Proc. Amer. Math. Soc.} {\bf 144} (2016), 1985-2001.
+
+\bibitem{vdn}D.V. Voiculescu, K.J. Dykema and A. Nica, Free random variables, AMS (1992).
+
+\bibitem{wa1}S. Wang, Free products of compact quantum groups, {\em Comm. Math. Phys.} {\bf 167} (1995), 671-692.
+
+\bibitem{wa2}S. Wang, Quantum symmetry groups of finite spaces, {\em Comm. Math. Phys.} {\bf 195} (1998), 195-211.
+
+\bibitem{wei}D. Weingarten, Asymptotic behavior of group integrals in the limit of infinite rank, {\em J. Math. Phys.} {\bf 19} (1978), 999-1001.
+
+\bibitem{wo1}S.L. Woronowicz, Compact matrix pseudogroups, {\em Comm. Math. Phys.} {\bf 111} (1987), 613-665.
+
+\bibitem{wo2}S.L. Woronowicz, Tannaka-Krein duality for compact matrix pseudogroups. Twisted SU(N) groups, {\em Invent. Math.} {\bf 93} (1988), 35-76.
+
+\end{thebibliography}
+\end{document}
