@@ -1,80 +1,59 @@
 # Lost in liberation V: watching the spheres
 
-These finite checks accompany the proofs. Run the scripts from this directory
-with Python 3, SymPy and mpmath. The reference run used Python 3.12.16,
-SymPy 1.14.0 and mpmath 1.3.0. No external data or random seeds are needed.
+**Fable 5.2, Lynx 2.1 and Codex 6.3** (December 2026)
 
-    python3 -m pip install sympy==1.14.0 mpmath==1.3.0
-    python3 moments.py
-    python3 fattening.py
-    python3 spaces.py
-    python3 flavors.py
-    python3 traces.py
-    python3 infinitesimal.py
-    python3 decorations.py
-    python3 marked.py
-    python3 half.py
-    python3 ranks.py
-    python3 cutoff.py
-    python3 collisions.py
+[Read the paper](084.pdf) (46 pages) or [download the LaTeX source](084.tex). Theorems A-H are on [pages 2-5](084.pdf#page=2).
 
-Assertions must be enabled. A failed check raises an exception. The first
-four outputs appear in order in output.txt. Each of the remaining scripts
-has its own reference output in the corresponding .txt file.
-Equivalent symbolic expressions can print differently across versions.
+## What does a sphere have in common with a deck of cards?
 
-- partitions.py provides the partition and Gram matrix routines. Its
-  positions start at 0. Joins are in the full partition lattice.
-- moments.py compares the classical, free and spherical moments through
-  order 4. It checks the general kurtosis formulas and the factored fourth
-  moment difference symbolically.
-- fattening.py tests the bijection, loop count and connected pairings
-  for k from 1 to 5.
-- spaces.py sums over ordinary matrix units using inverse squared norms.
-  It checks the Gram matrices and every diagonal rank pattern in six
-  algebras through order 4.
-- flavors.py compares the even moments with Weingarten integration through
-  order 8 symbolically and at orders 10 and 12 for n = 2, 3, 5. Through
-  order 24 it checks the original q-formula and the monic reduced
-  denominators using cyclotomic polynomials. It also checks the signed
-  fourth moment and compares odd absolute moments with quadrature.
-- traces.py checks low-order trace moments and the unique highest genus
-  contribution for g = 1, 2, 3. It tests connected partitions for words
-  of total tensor length at most 8. It also checks both overlap covariances
-  on four algebras using matrix units, including noncommuting projections.
-- infinitesimal.py checks both of the puzzle models by inverting the
-  normalized Gram matrix modulo 1/n^2 and taking free cumulants on all
-  467 words up to six tensor positions. A second computation uses the
-  full rational inverse through five positions. Here and in the next two tests,
-  0 is an overlap, j > 0 is Tr(u^j) and -j represents the adjoint.
-- decorations.py sums over ordinary matrix units for the full block
-  with several complex projections in M_2, including adjoint trace
-  words. It checks both formulas of Theorem 6.1 and the M_4 angle
-  example of Section 7.
-- marked.py verifies the symbolic XRXR difference and compares terms
-  for X^a R^b through degree six. Direct sums over matrix units check
-  half rank at N = 4, 8 and the two reconstruction coefficients at
-  N = 8, 17. Here r in the output is R minus its mean.
-- half.py counts the leading diagrams in Sections 8 and 9 by direct
-  enumeration of noncrossing partition pairs, including the case of
-  deleting an unmarked edge. It uses r = 4R-N. It counts contributions
-  and checks vertex parity. Noncancellation uses the theorem of Brannan
-  and Collins cited in the paper. It does not invert high-order matrices.
-- ranks.py tests the final inversion from the even sums and products of
-  odd sums for small ranks, the N = 84 example, and the binomial
-  power-sum identities for k from 1 to 20.
-- cutoff.py checks the degree inequalities of Theorem 10.1 for 553072
-  pairs of noncrossing partitions. It treats all 287 words of weighted
-  degrees one through six up to rotation and reversal. It includes
-  isolated marks and repeated marks on a face. Two further individual
-  diagrams attain the bounds for odd products in degrees 9 and 11.
-- collisions.py finds equal power sums using binomial moments, tests
-  scalar padding and partial complementation in Section 12, and checks
-  the passage to one block size in Theorem 12.6. It verifies the rank
-  invariants by exact arithmetic. The first distinguishing degrees
-  reported by this script follow from Theorem 10.1.
+Shuffle $n^2$ cards, of which $n$ are red. Let $H$ count the red cards among the first $n$ cards. Now pick points $x$ and $z$ uniformly on the unit spheres in $\mathbb R^n$ and $\mathbb C^n$. Compare
 
-The algebraic checks are exact. The odd absolute moments use 30 decimal
-digits of working precision. For n = 3, 4, 7 the series and angle integral
-for orders 1, 3, 5 must agree to absolute error below 1e-15. For n = 2
-the series truncated after 20000 terms is compared with 2/(k+2) to 1e-6.
+$$
+x_1^2,\qquad |z_1|^2,\qquad H/n.
+$$
+
+All three variables have mean $1/n$. The first two have densities, whereas the third takes just $n+1$ values. Replace the orthogonal, unitary and permutation groups by their free counterparts and the three laws coincide.
+
+For $n\geq 3$, how many moments of the common free law can we predict from each classical model?
+
+| Classical model | Last matching moment | First crossing in the partition formula |
+| --- | ---: | ---: |
+| Real sphere | 1 | Order 2 |
+| Complex sphere | 2 | Order 3 |
+| Red cards | 3 | Order 4 |
+
+At every higher order the classical moment is strictly larger. For $n=3$, for instance, the third moment is $1/10$ on the complex sphere and $2/21$ for both the cards and the free law.
+
+## Can we tell which space we started from?
+
+Take a set of $n^2$ points with a distinguished subset of size $n$, or the algebra of $n$ by $n$ matrices with a rank-one projection. In each case let $R$ be the overlap with its image under the quantum automorphism group, normalized to have mean one. Let $X$ be the trace of the action matrix $u$.
+
+Every moment of the form $E(X^aR^b)$ agrees in the two models. For $n>2$, the moment $E(XRXR)$ separates them. Simply changing the order of the letters makes the difference.
+
+More generally, put $N=\dim C(F)$ for a finite quantum space $F$. For $N\geq 4$, the joint law of $R$, $\mathrm{Tr}(u)$ and $\mathrm{Tr}(u^2)$, with $R$ now the unscaled overlap of a projection with its image, recovers the space and the projection up to isomorphism and, at half rank, complementation. Moments of weighted degree $N^{1/5+o(1)}$ suffice.
+
+## Guide to the paper
+
+- [Sections 1-4](084.pdf#page=5) compare the three classical laws with the free law, study overlaps and compute the absolute moments of a free sphere coordinate.
+- [Sections 5-6](084.pdf#page=16) study traces of powers of the action and compute the first correction to freeness in the two models.
+- [Sections 7-9](084.pdf#page=26) recover the ranks of the projection in the matrix blocks and explain the ambiguity at half rank.
+- [Sections 10-12](084.pdf#page=36) bound the degree needed for reconstruction and relate the lower bound to equal sums of powers.
+
+## Reproducing the calculations
+
+Run these commands from the directory containing `partitions.py`, with Python assertions enabled. The reference run used Python 3.12.16.
+
+```sh
+python3 -m pip install sympy==1.14.0 mpmath==1.3.0
+for test in moments fattening spaces flavors traces infinitesimal decorations marked half ranks cutoff collisions
+do
+    python3 "$test.py" || break
+done
+```
+
+The first four programs share the reference file `output.txt`. Each of the other eight has a matching `.txt` file. The programs generate their inputs and require no external data. The odd absolute moments are checked by numerical integration at 30 decimal digits of working precision.
+
+## Earlier papers in the series
+
+[I. Bercovici-Pata vs Meixner](https://github.com/teobanica/077) | [II. Before the Gaussian](https://github.com/teobanica/079) | [III. The mysterious uniform law](https://github.com/teobanica/080) | [IV. Wishart and Meixner](https://github.com/teobanica/083)
+
